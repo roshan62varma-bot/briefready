@@ -23,3 +23,9 @@ Source of truth for the product: the Round 1 plan (`C:\Users\Dell\OneDrive\Docum
 - Commits: M1 core (24 tests pass) · M2 agent · M3 API + guards · UI v1. Prod server tested on :3000 (home 200, health "unconfigured", agent 503 without key, cross-site POST 403).
 - User has not added ANTHROPIC_API_KEY yet (they copy .env.example to .env.local themselves; a hook blocks Claude from touching .env.local).
 - NEXT (user request): professional UI/UX redesign — real landing/front page with hero, header/nav, how-it-works, live interactive demo, polished typography (display + text font), motion/animations, micro-interactions, distinctive non-"vibe-coded" visual identity. Keep all functionality and a11y (icon+word+colour, keyboard, labels). Load the frontend-design skill first. Then: Playwright + axe e2e, CI, README, DISCLOSURES.md, eval set; ASK before GitHub repo / Vercel deploy.
+
+## Status (10 Dec 2026, afternoon)
+- UI redesign done (0b7b1a2): proof-sheet landing, live-highlight composer, agent progress strip, restyled workspace. Fonts Bricolage Grotesque (UI) + Newsreader (client's words).
+- Tests: 24 unit (Vitest) + 16 e2e (Playwright, desktop + mobile, axe zero violations, forced Limited mode). CI workflow in .github/workflows/ci.yml. README + DISCLOSURES.md written (55fd9f1).
+- Run e2e against a separate port so the user's server is untouched: `E2E_PORT=3100 npx playwright test`.
+- Open: live agent never run (no key yet); 40-request golden set needs team labelling (do not fabricate labels); GitHub repo + Vercel deploy need the user's OK; Round 2 write-ups and contribution statements.
