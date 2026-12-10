@@ -8,23 +8,50 @@ import type { AgentEvent } from "@/core/schemas";
 
 const WINDOW_MS = 10 * 60_000;
 const MAX_RUNS = Number(process.env.RATE_LIMIT_RUNS ?? 12);
+/** Backstop across all clients of this instance, in case per-IP identity is spoofed. */
+const MAX_GLOBAL_RUNS = Number(process.env.RATE_LIMIT_GLOBAL_RUNS ?? 300);
+const MAX_TRACKED = 5000;
 const hits = new Map<string, number[]>();
+let globalHits: number[] = [];
 
+/**
+ * Client identity for rate limiting. Prefers the address set by the hosting
+ * proxy (Vercel sets x-real-ip / x-vercel-forwarded-for); otherwise the
+ * right-most X-Forwarded-For hop (added by our own proxy), never the
+ * client-controlled left-most value.
+ */
 export function clientIp(req: Request): string {
-  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "unknown";
+  const platform = req.headers.get("x-vercel-forwarded-for") ?? req.headers.get("x-real-ip");
+  if (platform) return platform.split(",")[0]!.trim();
+  const hops = (req.headers.get("x-forwarded-for") ?? "").split(",").map((h) => h.trim()).filter(Boolean);
+  return hops.at(-1) ?? "unknown";
+}
+
+function prune(now: number) {
+  globalHits = globalHits.filter((t) => now - t < WINDOW_MS);
+  if (hits.size <= MAX_TRACKED) return;
+  for (const [ip, list] of hits) if (list.every((t) => now - t >= WINDOW_MS)) hits.delete(ip);
+  // Still too many: evict the least recently active (Map keeps insertion order; active IPs are re-inserted).
+  for (const ip of hits.keys()) {
+    if (hits.size <= MAX_TRACKED) break;
+    hits.delete(ip);
+  }
 }
 
 export function rateLimited(req: Request): boolean {
-  const ip = clientIp(req);
   const now = Date.now();
+  prune(now);
+  if (globalHits.length >= MAX_GLOBAL_RUNS) return true;
+  const ip = clientIp(req);
   const list = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  hits.delete(ip);
   if (list.length >= MAX_RUNS) {
     hits.set(ip, list);
     return true;
   }
   list.push(now);
   hits.set(ip, list);
-  if (hits.size > 5000) hits.clear(); // bound memory
+  globalHits.push(now);
   return false;
 }
 
@@ -39,12 +66,31 @@ export function sameOrigin(req: Request): boolean {
   }
 }
 
+/** Read a JSON body with a hard byte cap, counted while streaming (Content-Length is not trusted). */
 export async function readJson(req: Request, maxBytes = 64_000): Promise<unknown> {
-  const len = Number(req.headers.get("content-length") ?? 0);
-  if (len > maxBytes) throw new Error("too_large");
-  const text = await req.text();
-  if (text.length > maxBytes) throw new Error("too_large");
-  return JSON.parse(text);
+  const declared = req.headers.get("content-length");
+  if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > maxBytes)) throw new Error("too_large");
+  if (!req.body) throw new Error("empty");
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      throw new Error("too_large");
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    bytes.set(c, offset);
+    offset += c.byteLength;
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
 }
 
 export function agentConfigured(): boolean {
