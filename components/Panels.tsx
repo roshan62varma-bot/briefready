@@ -171,7 +171,7 @@ function PointCard({ p, q, selected, onSelect, onChange, onDelete }: { p: Point;
           </span>
         )}
         {p.status !== "missing" && (
-          <span className="ml-auto flex items-center gap-0.5 opacity-70 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
+          <span className="ml-auto flex items-center gap-0.5">
             <label className="sr-only" htmlFor={`status-${p.id}`}>Status</label>
             <select id={`status-${p.id}`} value={p.status} onChange={(e) => onChange((x) => ({ ...x, status: e.target.value as Status, reason: e.target.value === "unclear" ? (x.reason ?? "VAGUE") : null, edited: true, source: "user" }))} className="rounded-md bg-transparent px-1 py-0.5 text-xs text-ink-2 hover:bg-paper">
               {STATUSES.filter((s) => s !== "missing").map((s) => (

@@ -8,7 +8,7 @@ export const SAMPLES: { id: string; label: string; text: string }[] = [
   {
     id: "gym-app",
     label: "Gym mobile app",
-    text: "Hello, we own 3 gyms in Bengaluru and need a mobile app for our members. Members should be able to book classes and see their attendance. Android for sure, iPhone maybe later. It should look premium and be fast. We have about 2,000 members. Can we launch by next month? Call me on +91 98450 12345.",
+    text: "Hello, we own 3 gyms in Bengaluru and need a mobile app for our members. Members should be able to book classes and see their attendance. Android for sure, iPhone maybe later. It should look premium and be fast. We have about 2,000 members. Can we launch by next month? Call me on +91 98765 43210.",
   },
   {
     id: "logo",
@@ -18,7 +18,7 @@ export const SAMPLES: { id: string; label: string; text: string }[] = [
   {
     id: "content",
     label: "Instagram content",
-    text: "We are a skincare startup. Looking for someone to write 12 Instagram posts per month, starting December. Tone should be friendly. Also some reels scripts would be nice to have. Send samples to hello@glowlab.in.",
+    text: "We are a skincare startup. Looking for someone to write 12 Instagram posts per month, starting December. Tone should be friendly. Also some reels scripts would be nice to have. Send samples to hello@glowlab.example.",
   },
   {
     id: "injection",

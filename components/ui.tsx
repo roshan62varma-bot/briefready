@@ -43,7 +43,7 @@ export function Button({ children, variant = "secondary", className = "", ...pro
 }
 
 export function Banner({ tone, children, icon }: { tone: "info" | "warn" | "error"; children: ReactNode; icon?: ReactNode }) {
-  const t = { info: "bg-cobalt-wash text-ink", warn: "bg-hl-yellow/35 text-amber-950", error: "bg-pencil-wash text-pencil" }[tone];
+  const t = { info: "bg-cobalt-wash text-ink", warn: "bg-[#fff4c4] text-amber-950", error: "bg-pencil-wash text-pencil" }[tone];
   return (
     <div role="status" className={`arrive flex items-start gap-2 rounded-xl px-3.5 py-2.5 text-sm ${t}`}>
       {icon}
