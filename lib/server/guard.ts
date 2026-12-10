@@ -21,8 +21,11 @@ let globalHits: number[] = [];
  * client-controlled left-most value.
  */
 export function clientIp(req: Request): string {
-  const platform = req.headers.get("x-vercel-forwarded-for") ?? req.headers.get("x-real-ip");
-  if (platform) return platform.split(",")[0]!.trim();
+  // Platform headers are only trustworthy behind that platform's proxy, which overwrites them.
+  if (process.env.VERCEL) {
+    const platform = req.headers.get("x-vercel-forwarded-for") ?? req.headers.get("x-real-ip");
+    if (platform) return platform.split(",")[0]!.trim();
+  }
   const hops = (req.headers.get("x-forwarded-for") ?? "").split(",").map((h) => h.trim()).filter(Boolean);
   return hops.at(-1) ?? "unknown";
 }
