@@ -18,3 +18,8 @@ Source of truth for the product: the Round 1 plan (`C:\Users\Dell\OneDrive\Docum
 - API: `POST /api/agent` (SSE), `POST /api/agent/reply` (I2, proposals = points with source "reply"), `GET /api/health`. Guards: Zod, size caps, same-origin check, in-memory rate limit, no content logging (metrics only). Client hints are recomputed server-side, never trusted.
 - Client: Zustand + persist(localStorage) drafts, input-hash cache, Delete all. Safe Mode in the browser when health says agent unavailable / offline / stream fails. PWA via `public/sw.js` + `app/manifest.ts`.
 - Tests: Vitest for core + agent (scripted fake `fetch` into the real SDK runner), Playwright e2e in Safe Mode, eval/ golden set (rules eval in CI; agent eval when key present).
+
+## Status (10 Dec 2026, before context compaction)
+- Commits: M1 core (24 tests pass) · M2 agent · M3 API + guards · UI v1. Prod server tested on :3000 (home 200, health "unconfigured", agent 503 without key, cross-site POST 403).
+- User has not added ANTHROPIC_API_KEY yet (they copy .env.example to .env.local themselves; a hook blocks Claude from touching .env.local).
+- NEXT (user request): professional UI/UX redesign — real landing/front page with hero, header/nav, how-it-works, live interactive demo, polished typography (display + text font), motion/animations, micro-interactions, distinctive non-"vibe-coded" visual identity. Keep all functionality and a11y (icon+word+colour, keyboard, labels). Load the frontend-design skill first. Then: Playwright + axe e2e, CI, README, DISCLOSURES.md, eval set; ASK before GitHub repo / Vercel deploy.
