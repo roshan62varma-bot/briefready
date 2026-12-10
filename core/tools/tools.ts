@@ -204,12 +204,17 @@ export function createTools(ctx: RunContext, skeptic: Skeptic, signal: AbortSign
       } catch (err) {
         ctx.skepticFailures++;
         if (ctx.skepticFailures < 2) throw new Error(`Skeptic unavailable (${err instanceof Error ? err.message : "error"}). Try challenge_points once more.`);
+        // Fail closed: a point nobody could challenge is not presented as confirmed.
         for (const p of pending) {
-          const next = { ...p, challenge: { verdict: "unavailable" as const, reason: "Skeptic unavailable for this run." } };
+          const reason = "Skeptic unavailable, so this could not be double-checked — confirm with the client.";
+          const next: Point = { ...p, status: "unclear", reason: "IMPLIED", note: reason, challenge: { verdict: "unavailable", reason } };
+          ctx.skepticDemoted.add(spanKey(p.spans[0]!));
+          ctx.stats.pointsDemoted++;
           ctx.points.set(p.id, next);
           ctx.emit({ type: "point", point: next });
         }
-        return { ok: false, verdict: "error", summary: "skeptic unavailable — points flagged unchallenged", body: { message: "Skeptic unavailable; points are flagged as not challenged. Continue." } };
+        ctx.coverageChecked = false;
+        return { ok: false, verdict: "demoted", summary: `skeptic unavailable — ${pending.length} point(s) demoted to Unclear (fail closed)`, body: { message: "Skeptic unavailable; unchallenged points were demoted to Unclear (IMPLIED). Draft questions for them and continue." } };
       }
       const byId = new Map(verdicts.map((v) => [v.id, v]));
       const demoted: string[] = [];
