@@ -77,23 +77,24 @@ export function useAgentRun() {
   const stop = useCallback(() => controller.current?.abort(), []);
 
   const analyse = useCallback(
-    async (draft: Draft) => {
+    async (draft: Draft, opts: { agent?: boolean } = {}) => {
       const id = draft.id;
       const ctl = new AbortController();
       controller.current = ctl;
       const fallback = (message: string) => update(id, (d) => safeModeDraft(d, message));
 
-      if (typeof navigator !== "undefined" && !navigator.onLine) return fallback("You are offline — Limited mode (rules only, no AI).");
+      if (typeof navigator !== "undefined" && !navigator.onLine) return fallback("You’re offline, so the rule engine reviewed this request.");
+      if (opts.agent === false) return fallback("The AI agent isn’t available on this server, so the rule engine reviewed this request.");
       update(id, (d) => ({ ...d, points: [], questions: [], trace: [], coverage: null, run: { mode: "agent", status: "running", limit: null, filledByRules: false, stats: null, message: null } }));
 
       let res: Response;
       try {
         res = await fetch("/api/agent", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: draft.masked, projectType: draft.typeChoice }), signal: ctl.signal });
       } catch {
-        return fallback(ctl.signal.aborted ? "Stopped — showing rules-only results." : "Could not reach the agent — Limited mode (rules only, no AI).");
+        return fallback(ctl.signal.aborted ? "Stopped. Showing the rule engine’s results." : "The AI agent couldn’t be reached, so the rule engine reviewed this request.");
       }
       if (!res.ok || !res.body) {
-        const msg = res.status === 503 ? "AI agent not configured — Limited mode (rules only, no AI)." : res.status === 429 ? "Too many runs right now — Limited mode (rules only). Try the agent again in a few minutes." : "Agent unavailable — Limited mode (rules only, no AI).";
+        const msg = res.status === 503 ? "The AI agent isn’t available on this server, so the rule engine reviewed this request." : res.status === 429 ? "Too many reviews in a short time, so the rule engine reviewed this one. Try the agent again in a few minutes." : "The AI agent didn’t respond, so the rule engine reviewed this request.";
         return fallback(msg);
       }
 
@@ -151,7 +152,7 @@ export function useAgentRun() {
       } catch {
         return fail("Could not reach the agent. You can still edit the brief by hand.");
       }
-      if (!res.ok || !res.body) return fail(res.status === 503 ? "The follow-up agent needs the AI, which is not configured here (Limited mode). Edit the brief by hand." : "The follow-up agent is unavailable right now.");
+      if (!res.ok || !res.body) return fail(res.status === 503 ? "Merging a reply needs the AI agent, which isn’t available on this server. You can still edit the brief by hand." : "The follow-up agent is unavailable right now.");
       let n = 0;
       try {
         for await (const e of readSse(res)) {

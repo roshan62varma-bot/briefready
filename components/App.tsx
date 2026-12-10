@@ -1,22 +1,21 @@
 "use client";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { ArrowLeft, Check, Copy, Download, FileText, Lock, MessageSquareReply, Printer, Square, Trash2, Wand2 } from "lucide-react";
-import { detectProjectType } from "@/core/catalogue/catalogue";
-import { toMarkdown, toChatText } from "@/core/brief";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { ArrowLeft, Check, ChevronDown, Copy, Download, Lock, MessageSquareReply, Plus, Printer, RotateCw, Square, Trash2 } from "lucide-react";
+import { toChatText, toMarkdown } from "@/core/brief";
 import { maskText, maskedRangeToOriginal } from "@/core/privacy/mask";
-import { scanText } from "@/core/rules/scan";
-import { segmentSentences } from "@/core/text/segment";
-import { MAX_REPLY_CHARS, MAX_REQUEST_CHARS, PROJECT_TYPES, PROJECT_TYPE_LABELS, type ProjectType } from "@/core/schemas";
+import { MAX_REPLY_CHARS, PROJECT_TYPE_LABELS } from "@/core/schemas";
 import { useAgentRun } from "@/hooks/useAgentRun";
-import { SAMPLES } from "@/lib/samples";
-import { hashText, newId, useStore, type Draft } from "@/lib/store";
+import { useStore, type Draft } from "@/lib/store";
+import { Landing, type Health } from "./Landing";
 import { BriefView, ChecklistView, QuestionsView, ReviewBoard, TraceView, reconcile } from "./Panels";
-import { Banner, Button, STATUS_META, SourceBadge, StatusChip } from "./ui";
-
-type Health = "checking" | "ready" | "unconfigured" | "unreachable" | "offline";
+import { Banner, Button, Logo, STATUS_META, SourceBadge, StatusChip } from "./ui";
 
 function useHydrated() {
-  return useSyncExternalStore(() => () => {}, () => true, () => false);
+  return useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 }
 
 function useHealth(): Health {
@@ -45,128 +44,224 @@ function useHealth(): Health {
 export default function App() {
   const hydrated = useHydrated();
   const health = useHealth();
-  const { drafts, currentId, open, removeAll } = useStore();
+  const drafts = useStore((s) => s.drafts);
+  const currentId = useStore((s) => s.currentId);
   const current = currentId ? drafts[currentId] : undefined;
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ id: number; text: string } | null>(null);
   const copy = (text: string, what: string) => {
+    const id = Date.now();
     navigator.clipboard.writeText(text).then(
-      () => setToast(`${what} copied`),
-      () => setToast("Copy failed — select the text and copy it manually"),
+      () => setToast({ id, text: `${what} copied` }),
+      () => setToast({ id, text: "Copy was blocked. Select the text and copy it yourself." }),
     );
-    setTimeout(() => setToast(null), 2500);
+    setTimeout(() => setToast((t) => (t?.id === id ? null : t)), 2600);
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur print:hidden">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-2.5">
-          <button type="button" onClick={() => open(null)} className="flex items-center gap-2 font-semibold tracking-tight">
-            <span className="grid size-7 place-items-center rounded-lg bg-indigo-600 text-white"><FileText className="size-4" aria-hidden /></span>
-            BriefReady
-          </button>
+    <div className="flex min-h-screen flex-col">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-sheet focus:px-3 focus:py-2">
+        Skip to content
+      </a>
+      <Header health={health} inWorkspace={!!current} hydrated={hydrated} />
+      <main id="main" className="flex-1">
+        {!hydrated ? <div className="h-[60vh]" aria-busy="true" /> : current ? <Workspace draft={current} health={health} copy={copy} /> : <Landing health={health} />}
+      </main>
+      <Footer />
+      {toast && (
+        <div role="status" className="toast-in fixed bottom-5 left-1/2 z-50 flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm text-white shadow-xl">
+          <Check className="size-4 text-hl-mint" aria-hidden strokeWidth={3} />
+          {toast.text}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------ Header ------------------------------ */
+
+function Header({ health, inWorkspace, hydrated }: { health: Health; inWorkspace: boolean; hydrated: boolean }) {
+  const drafts = useStore((s) => s.drafts);
+  const currentId = useStore((s) => s.currentId);
+  const open = useStore((s) => s.open);
+  const list = Object.values(drafts).sort((a, b) => b.updatedAt - a.updatedAt);
+  const home = () => {
+    open(null);
+    window.scrollTo({ top: 0 });
+  };
+  return (
+    <header className="sticky top-0 z-30 border-b border-rule/80 bg-paper/85 backdrop-blur-md print:hidden">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-4 px-5">
+        <button type="button" onClick={home} className="flex items-center gap-2 rounded-lg text-[17px] font-bold tracking-[-0.02em]" aria-label="BriefReady home">
+          <Logo className="size-7" />
+          BriefReady
+        </button>
+        {!inWorkspace && (
+          <nav aria-label="Sections" className="ml-4 hidden items-center gap-1 text-sm text-ink-2 md:flex">
+            <a href="#how" className="rounded-lg px-2.5 py-1.5 hover:bg-ink/5 hover:text-ink">How it works</a>
+            <a href="#rules" className="rounded-lg px-2.5 py-1.5 hover:bg-ink/5 hover:text-ink">The rules</a>
+            <a href="#privacy" className="rounded-lg px-2.5 py-1.5 hover:bg-ink/5 hover:text-ink">Privacy</a>
+          </nav>
+        )}
+        <div className="ml-auto flex items-center gap-2">
           <HealthPill health={health} />
-          <div className="ml-auto flex items-center gap-2">
-            {hydrated && Object.keys(drafts).length > 0 && (
-              <>
-                <label className="sr-only" htmlFor="drafts">Saved drafts</label>
-                <select id="drafts" value={currentId ?? ""} onChange={(e) => open(e.target.value || null)} className="max-w-48 rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm">
-                  <option value="">New request…</option>
-                  {Object.values(drafts).sort((a, b) => b.updatedAt - a.updatedAt).map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}
-                </select>
-                <Button variant="danger" onClick={() => confirm("Delete all drafts stored in this browser?") && removeAll()}>
-                  <Trash2 className="size-4" aria-hidden /> Delete all
-                </Button>
-              </>
-            )}
+          {hydrated && list.length > 0 && <DraftsMenu list={list} currentId={currentId} />}
+          {inWorkspace ? (
+            <Button variant="primary" onClick={home}>
+              <Plus className="size-4" aria-hidden /> New request
+            </Button>
+          ) : (
+            <a href="#start" className="hidden rounded-[10px] bg-ink px-3.5 py-1.5 text-sm font-medium text-white transition-colors hover:bg-cobalt sm:inline-flex">
+              Review a request
+            </a>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function DraftsMenu({ list, currentId }: { list: Draft[]; currentId: string | null }) {
+  const [openMenu, setOpenMenu] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const open = useStore((s) => s.open);
+  const remove = useStore((s) => s.remove);
+  const removeAll = useStore((s) => s.removeAll);
+  useEffect(() => {
+    if (!openMenu) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !ref.current?.contains(e.target as Node)) setOpenMenu(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [openMenu]);
+  return (
+    <div ref={ref} className="relative">
+      <Button variant="ghost" onClick={() => setOpenMenu((v) => !v)} aria-expanded={openMenu} aria-haspopup="true">
+        Saved reviews <span className="rounded-full bg-ink/8 px-1.5 text-xs tabular-nums">{list.length}</span>
+        <ChevronDown className={`size-4 transition-transform ${openMenu ? "rotate-180" : ""}`} aria-hidden />
+      </Button>
+      {openMenu && (
+        <div className="arrive absolute right-0 top-full mt-2 w-80 overflow-hidden rounded-xl bg-sheet shadow-2xl ring-1 ring-rule">
+          <ul className="max-h-80 overflow-y-auto py-1.5">
+            {list.map((d) => (
+              <li key={d.id} className={`group flex items-center gap-1 px-1.5 ${d.id === currentId ? "bg-cobalt-wash" : ""}`}>
+                <button type="button" onClick={() => { open(d.id); setOpenMenu(false); window.scrollTo({ top: 0 }); }} className="min-w-0 flex-1 rounded-lg px-2 py-2 text-left hover:bg-paper">
+                  <span className="block truncate font-serif text-[15px] text-ink">{d.title}</span>
+                  <span className="text-xs text-ink-3">{PROJECT_TYPE_LABELS[d.type]}, {new Date(d.updatedAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}</span>
+                </button>
+                <button type="button" aria-label={`Delete review: ${d.title}`} onClick={() => remove(d.id)} className="rounded-lg p-2 text-ink-3 opacity-60 hover:bg-pencil-wash hover:text-pencil group-hover:opacity-100">
+                  <Trash2 className="size-4" aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="border-t border-rule p-2">
+            <button type="button" onClick={() => { if (confirm("Delete every saved review from this browser? This can’t be undone.")) { removeAll(); setOpenMenu(false); } }} className="w-full rounded-lg px-2 py-2 text-left text-sm font-medium text-pencil hover:bg-pencil-wash">
+              Delete all saved reviews
+            </button>
           </div>
         </div>
-      </header>
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-5">
-        {!hydrated ? <p className="text-sm text-slate-500">Loading…</p> : current ? <Workspace draft={current} health={health} copy={copy} /> : <Composer health={health} />}
-      </main>
-      <footer className="border-t border-slate-200 py-3 text-center text-xs text-slate-500 print:hidden">
-        <Lock className="mr-1 inline size-3" aria-hidden /> Drafts stay in your browser. Contact details are masked before analysis; nothing is stored on our server. Requests are analysed by Anthropic’s Claude — see Anthropic’s data-use terms at anthropic.com/legal.
-      </footer>
-      {toast && <div role="status" className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-lg bg-slate-900 px-4 py-2 text-sm text-white shadow-lg"><Check className="mr-1 inline size-4" aria-hidden />{toast}</div>}
+      )}
     </div>
   );
 }
 
 function HealthPill({ health }: { health: Health }) {
-  const map: Record<Health, [string, string]> = {
-    checking: ["Checking agent…", "bg-slate-100 text-slate-700"],
-    ready: ["AI agent ready", "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-600/25"],
-    unconfigured: ["Limited mode · rules only", "bg-amber-50 text-amber-900 ring-1 ring-amber-600/30"],
-    unreachable: ["Limited mode · agent unreachable", "bg-amber-50 text-amber-900 ring-1 ring-amber-600/30"],
-    offline: ["Offline · Limited mode", "bg-amber-50 text-amber-900 ring-1 ring-amber-600/30"],
+  const map: Record<Health, [string, string, string]> = {
+    checking: ["Connecting", "bg-ink/5 text-ink-2", "bg-ink-3"],
+    ready: ["AI agent ready", "bg-hl-mint/45 text-emerald-950", "bg-emerald-600"],
+    unconfigured: ["Limited mode", "bg-hl-yellow/50 text-amber-950", "bg-amber-500"],
+    unreachable: ["Limited mode", "bg-hl-yellow/50 text-amber-950", "bg-amber-500"],
+    offline: ["Offline", "bg-hl-yellow/50 text-amber-950", "bg-amber-500"],
   };
-  const [label, cls] = map[health];
-  return <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${cls}`}>{label}</span>;
+  const [label, cls, dot] = map[health];
+  const title = health === "ready" ? "The AI agent is connected." : health === "checking" ? "Checking the AI agent." : "The AI agent is unavailable, so reviews use the rule engine only.";
+  return (
+    <span title={title} className={`hidden items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium sm:inline-flex ${cls}`}>
+      <span className={`size-1.5 rounded-full ${dot} ${health === "checking" ? "pulse-dot" : ""}`} aria-hidden />
+      {label}
+    </span>
+  );
 }
 
-/* ------------------------------ Composer ------------------------------ */
-
-function Composer({ health }: { health: Health }) {
-  const [text, setText] = useState("");
-  const [typeChoice, setTypeChoice] = useState<ProjectType | "auto">("auto");
-  const add = useStore((s) => s.add);
-  const drafts = useStore((s) => s.drafts);
-  const { analyse } = useAgentRun();
-  const mask = useMemo(() => maskText(text), [text]);
-  const hints = useMemo(() => scanText(mask.masked).filter((h) => !h.weak), [mask.masked]);
-  const masked = mask.counts.EMAIL + mask.counts.PHONE + mask.counts.LINK;
-  const tooLong = text.length > MAX_REQUEST_CHARS;
-
-  async function start() {
-    const t = text.trim();
-    if (!t || tooLong) return;
-    const m = maskText(t);
-    const type = typeChoice === "auto" ? detectProjectType(m.masked) : typeChoice;
-    const hash = await hashText(`${typeChoice}|${m.masked}`);
-    const cached = Object.values(drafts).find((d) => d.hash === hash && d.run.status === "done");
-    if (cached && confirm("You analysed this exact request before. Open the saved result instead of running again?")) return useStore.getState().open(cached.id);
-    const d: Draft = {
-      id: newId(), hash, title: t.replace(/\s+/g, " ").slice(0, 48) + (t.length > 48 ? "…" : ""), createdAt: Date.now(), updatedAt: Date.now(),
-      original: t, masked: m.masked, maskEntries: m.entries, typeChoice, type, sentences: segmentSentences(m.masked), points: [], questions: [], coverage: null, trace: [],
-      run: { mode: "agent", status: "idle", limit: null, filledByRules: false, stats: null, message: null }, overrides: {}, checked: {}, reply: null, replies: [],
-    };
-    add(d);
-    void analyse(d);
-  }
-
+function Footer() {
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Turn a vague client request into a brief you can defend.</h1>
-        <p className="mt-2 text-slate-600">Paste one project request. An AI agent separates what the client <strong>confirmed</strong> (with their exact words) from what is <strong>unclear</strong> and what is <strong>missing</strong>, then drafts the questions to send. Nothing is invented: open items read “To be confirmed”.</p>
-      </div>
-      {(health === "unconfigured" || health === "unreachable" || health === "offline") && <Banner tone="warn"><strong>Limited mode:</strong> the AI agent is not available right now, so BriefReady runs its rule engine only (no AI). Results are conservative.</Banner>}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <label htmlFor="request" className="mb-1.5 block text-sm font-medium">Client request</label>
-        <textarea id="request" value={text} onChange={(e) => setText(e.target.value)} rows={9} placeholder="e.g. “Build a modern website quickly.”" className="w-full resize-y rounded-lg border border-slate-300 p-3 text-[15px] leading-relaxed focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" aria-describedby="request-help" />
-        <div id="request-help" className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
-          <span className={tooLong ? "font-semibold text-rose-700" : ""}>{text.length.toLocaleString()} / {MAX_REQUEST_CHARS.toLocaleString()} characters{tooLong ? " — please trim the request (nothing is cut silently)" : ""}</span>
-          {text && <span>Instant scan: {hints.length} flag{hints.length === 1 ? "" : "s"} ({hints.slice(0, 4).map((h) => `“${h.text}”`).join(", ")}{hints.length > 4 ? "…" : ""})</span>}
-          {masked > 0 && <span className="text-emerald-700"><Lock className="mr-0.5 inline size-3" aria-hidden />{masked} contact detail{masked === 1 ? "" : "s"} will be masked</span>}
+    <footer id="privacy" className="scroll-mt-16 border-t border-rule bg-paper print:hidden">
+      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div>
+          <div className="flex items-center gap-2 font-bold tracking-[-0.02em]">
+            <Logo className="size-6" /> BriefReady
+          </div>
+          <p className="mt-2 text-sm text-ink-3">Built by team AIBeast for the TryHackingMe Hackathon.</p>
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <label className="text-sm" htmlFor="ptype">Project type</label>
-          <select id="ptype" value={typeChoice} onChange={(e) => setTypeChoice(e.target.value as ProjectType | "auto")} className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm">
-            <option value="auto">Auto-detect{text ? ` (${PROJECT_TYPE_LABELS[detectProjectType(mask.masked)]})` : ""}</option>
-            {PROJECT_TYPES.map((t) => <option key={t} value={t}>{PROJECT_TYPE_LABELS[t]}</option>)}
-          </select>
-          <Button variant="primary" className="ml-auto px-4 py-2" onClick={start} disabled={!text.trim() || tooLong}>
-            <Wand2 className="size-4" aria-hidden /> Analyse
-          </Button>
-        </div>
+        <ul className="grid gap-5 text-sm text-ink-2 sm:grid-cols-3">
+          <li>
+            <p className="font-semibold text-ink">Masked in your browser</p>
+            <p className="mt-1 leading-relaxed">Emails, phone numbers and links are replaced with placeholders before the request leaves your device.</p>
+          </li>
+          <li>
+            <p className="font-semibold text-ink">Nothing stored on a server</p>
+            <p className="mt-1 leading-relaxed">Reviews are saved in this browser only. Delete them any time from Saved reviews.</p>
+          </li>
+          <li>
+            <p className="font-semibold text-ink">Analysed by Claude</p>
+            <p className="mt-1 leading-relaxed">The masked text is sent to Anthropic’s API for the review, under Anthropic’s commercial terms.</p>
+          </li>
+        </ul>
       </div>
-      <div>
-        <p className="mb-2 text-sm font-medium text-slate-700">Or try a sample</p>
-        <div className="flex flex-wrap gap-2">
-          {SAMPLES.map((s) => <Button key={s.id} onClick={() => setText(s.text)}>{s.label}</Button>)}
-        </div>
+    </footer>
+  );
+}
+
+/* ------------------------------ Agent progress strip ------------------------------ */
+
+const STEPS: { tool: string; label: string }[] = [
+  { tool: "load_catalogue", label: "Plan" },
+  { tool: "record_point", label: "Record points" },
+  { tool: "challenge_points", label: "Challenge" },
+  { tool: "check_coverage", label: "Coverage" },
+  { tool: "draft_question", label: "Questions" },
+  { tool: "finish_review", label: "Goal check" },
+];
+
+function AgentStrip({ draft }: { draft: Draft }) {
+  const running = draft.run.status === "running";
+  if (draft.run.mode === "safe") {
+    return (
+      <div className="flex items-center gap-2 rounded-xl bg-hl-yellow/30 px-4 py-2.5 text-sm text-amber-950">
+        <span className="size-2 rounded-full bg-amber-500" aria-hidden />
+        <span>
+          <strong>Limited mode.</strong> {draft.run.message ?? "Reviewed by the rule engine, no AI."}
+        </span>
       </div>
-      <p className="text-xs text-slate-500">Names and addresses can’t be detected reliably — remove anything sensitive before analysing.</p>
+    );
+  }
+  const seen = new Set(draft.trace.filter((t) => t.kind === "result").map((t) => t.name));
+  const lastCall = [...draft.trace].reverse().find((t) => t.kind === "call")?.name;
+  const s = draft.run.stats;
+  return (
+    <div className="flex flex-wrap items-center gap-x-1 gap-y-2 rounded-xl bg-sheet px-3 py-2 ring-1 ring-rule" aria-label="Agent progress">
+      {STEPS.map((step, i) => {
+        const done = seen.has(step.tool) || (!running && draft.run.status === "done" && !draft.run.limit);
+        const active = running && lastCall === step.tool;
+        return (
+          <div key={step.tool} className="flex items-center">
+            {i > 0 && <span className={`mx-1 h-px w-4 sm:w-6 ${done || active ? "bg-cobalt/50" : "bg-rule"}`} aria-hidden />}
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${active ? "bg-cobalt text-white" : done ? "bg-cobalt-wash text-cobalt-deep" : "text-ink-3"}`}>
+              {active ? <span className="pulse-dot size-1.5 rounded-full bg-white" aria-hidden /> : done ? <Check className="size-3" strokeWidth={3} aria-hidden /> : <span className="size-1.5 rounded-full bg-rule" aria-hidden />}
+              {step.label}
+              {active && <span className="sr-only"> (in progress)</span>}
+            </span>
+          </div>
+        );
+      })}
+      <span className="ml-auto pl-2 text-xs tabular-nums text-ink-3">
+        {running ? "Working" : s ? `${s.rounds} rounds, ${(s.ms / 1000).toFixed(1)} s` : ""}
+      </span>
     </div>
   );
 }
@@ -174,16 +269,59 @@ function Composer({ health }: { health: Health }) {
 /* ------------------------------ Workspace ------------------------------ */
 
 const TABS = ["Review", "Brief", "Checklist", "Questions", "Agent trace"] as const;
+type Tab = (typeof TABS)[number];
+
+function Tabs({ tab, setTab, counts }: { tab: Tab; setTab: (t: Tab) => void; counts: Partial<Record<Tab, number>> }) {
+  const refs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [ind, setInd] = useState({ left: 0, width: 0 });
+  useLayoutEffect(() => {
+    const el = refs.current[tab];
+    if (el) setInd({ left: el.offsetLeft, width: el.offsetWidth });
+  }, [tab, counts.Questions]);
+  const onKey = (e: React.KeyboardEvent) => {
+    const i = TABS.indexOf(tab);
+    const next = e.key === "ArrowRight" ? TABS[(i + 1) % TABS.length] : e.key === "ArrowLeft" ? TABS[(i - 1 + TABS.length) % TABS.length] : null;
+    if (next) {
+      e.preventDefault();
+      setTab(next);
+      refs.current[next]?.focus();
+    }
+  };
+  return (
+    <div role="tablist" aria-label="Result views" onKeyDown={onKey} className="relative flex gap-0.5 overflow-x-auto rounded-xl bg-paper p-1">
+      <span className="absolute bottom-1 top-1 rounded-lg bg-sheet shadow-sm ring-1 ring-rule transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)]" style={{ left: ind.left, width: ind.width }} aria-hidden />
+      {TABS.map((t) => (
+        <button
+          key={t}
+          ref={(el) => {
+            refs.current[t] = el;
+          }}
+          role="tab"
+          id={`tab-${t}`}
+          aria-controls="tabpanel"
+          type="button"
+          tabIndex={tab === t ? 0 : -1}
+          aria-selected={tab === t}
+          onClick={() => setTab(t)}
+          className={`relative z-10 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${tab === t ? "text-ink" : "text-ink-3 hover:text-ink"}`}
+        >
+          {t}
+          {counts[t] !== undefined && <span className="ml-1.5 tabular-nums text-ink-3">{counts[t]}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 function Workspace({ draft, health, copy }: { draft: Draft; health: Health; copy: (t: string, w: string) => void }) {
-  const [tab, setTab] = useState<(typeof TABS)[number]>("Review");
+  const [tab, setTab] = useState<Tab>("Review");
   const [selected, setSelected] = useState<string | null>(null);
   const [showReply, setShowReply] = useState(false);
+  const [more, setMore] = useState(false);
   const { analyse, stop } = useAgentRun();
   const open = useStore((s) => s.open);
   const running = draft.run.status === "running";
   const md = () => toMarkdown({ title: draft.title, original: draft.original, type: draft.type, points: draft.points, questions: draft.questions, overrides: draft.overrides });
-  const s = draft.run.stats;
 
   function download() {
     const blob = new Blob([md()], { type: "text/markdown;charset=utf-8" });
@@ -192,58 +330,88 @@ function Workspace({ draft, health, copy }: { draft: Draft; health: Health; copy
     a.download = "brief.md";
     a.click();
     URL.revokeObjectURL(a.href);
+    setMore(false);
   }
 
+  const selectPoint = (id: string | null) => {
+    setSelected(id);
+    setTab("Review");
+    if (id) setTimeout(() => document.getElementById(`point-${id}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 40);
+  };
+
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2 print:hidden">
-        <Button variant="ghost" onClick={() => open(null)}><ArrowLeft className="size-4" aria-hidden /> New request</Button>
-        <span className="text-sm text-slate-600">{PROJECT_TYPE_LABELS[draft.type]} request</span>
-        <div className="ml-auto flex flex-wrap gap-2">
+    <div className="mx-auto max-w-7xl space-y-4 px-5 py-6">
+      <div className="flex flex-wrap items-start gap-3 print:hidden">
+        <button type="button" onClick={() => open(null)} className="mt-1 rounded-lg p-1.5 text-ink-3 hover:bg-ink/5 hover:text-ink" aria-label="Back to start">
+          <ArrowLeft className="size-5" aria-hidden />
+        </button>
+        <div className="min-w-0 flex-1">
+          <h1 className="truncate font-serif text-2xl italic leading-tight text-ink">“{draft.title}”</h1>
+          <p className="mt-0.5 text-sm text-ink-3">
+            {PROJECT_TYPE_LABELS[draft.type]} request, reviewed {new Date(draft.createdAt).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
           {running ? (
-            <Button variant="danger" onClick={stop}><Square className="size-4" aria-hidden /> Stop</Button>
+            <Button variant="danger" onClick={stop}>
+              <Square className="size-3.5 fill-current" aria-hidden /> Stop
+            </Button>
           ) : (
-            <Button onClick={() => void analyse(draft)} disabled={health === "offline"}>Re-run</Button>
+            <Button variant="ghost" onClick={() => void analyse(draft, { agent: health !== "unconfigured" })} disabled={health === "offline"} title="Run the review again">
+              <RotateCw className="size-4" aria-hidden /> Re-run
+            </Button>
           )}
-          <Button onClick={() => setShowReply((v) => !v)} disabled={running}><MessageSquareReply className="size-4" aria-hidden /> Paste client reply</Button>
-          <Button onClick={() => copy(md(), "Brief (Markdown)")} disabled={running}><Copy className="size-4" aria-hidden /> Copy brief</Button>
-          <Button variant="primary" onClick={() => copy(toChatText(draft.questions, draft.type), "Questions message")} disabled={running || draft.questions.length === 0}><Copy className="size-4" aria-hidden /> Copy questions</Button>
-          <Button variant="ghost" onClick={download} aria-label="Download Markdown"><Download className="size-4" aria-hidden /></Button>
-          <Button variant="ghost" onClick={() => { setTab("Brief"); setTimeout(() => window.print(), 50); }} aria-label="Print brief"><Printer className="size-4" aria-hidden /></Button>
+          <Button onClick={() => setShowReply((v) => !v)} disabled={running} aria-expanded={showReply}>
+            <MessageSquareReply className="size-4" aria-hidden /> Add client reply
+          </Button>
+          <Button onClick={() => copy(md(), "Brief")} disabled={running}>
+            <Copy className="size-4" aria-hidden /> Copy brief
+          </Button>
+          <Button variant="primary" onClick={() => copy(toChatText(draft.questions, draft.type), "Questions")} disabled={running || draft.questions.length === 0}>
+            <Copy className="size-4" aria-hidden /> Copy questions
+          </Button>
+          <div className="relative">
+            <Button variant="ghost" onClick={() => setMore((v) => !v)} aria-expanded={more} aria-label="More export options">
+              <ChevronDown className="size-4" aria-hidden />
+            </Button>
+            {more && (
+              <div className="arrive absolute right-0 top-full z-20 mt-2 w-52 rounded-xl bg-sheet p-1.5 shadow-2xl ring-1 ring-rule">
+                <button type="button" onClick={download} className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-sm hover:bg-paper">
+                  <Download className="size-4" aria-hidden /> Download Markdown
+                </button>
+                <button type="button" onClick={() => { setMore(false); setTab("Brief"); setTimeout(() => window.print(), 80); }} className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-sm hover:bg-paper">
+                  <Printer className="size-4" aria-hidden /> Print the brief
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="print:hidden">
-        {running && <Banner tone="info"><span className="mr-2 inline-block size-2 animate-pulse rounded-full bg-indigo-600" aria-hidden />The agent is working — {draft.points.filter((p) => p.status !== "missing").length} points recorded so far. Watch it in “Agent trace”.</Banner>}
-        {draft.run.mode === "safe" && <Banner tone="warn"><strong>Limited mode.</strong> {draft.run.message ?? "Rules only, no AI."}</Banner>}
+      <div className="space-y-2 print:hidden">
+        <AgentStrip draft={draft} />
         {draft.run.mode === "agent" && !running && draft.run.status === "done" && (draft.run.limit || draft.run.message) && (
-          <Banner tone="warn">{draft.run.limit ? `The agent stopped early (${draft.run.limit}). Verified results are kept${draft.run.filledByRules ? "; open items were filled by rules" : ""}.` : ""} {draft.run.message}</Banner>
+          <Banner tone="warn">
+            {draft.run.limit ? `The agent stopped early (${draft.run.limit}). Verified results are kept${draft.run.filledByRules ? " and the rule engine filled the open items" : ""}. ` : ""}
+            {draft.run.message}
+          </Banner>
         )}
       </div>
 
       {showReply && <ReplyPanel draft={draft} onClose={() => setShowReply(false)} />}
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <SourcePane draft={draft} selected={selected} onSelect={(id) => { setSelected(id); setTab("Review"); if (id) setTimeout(() => document.getElementById(`point-${id}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }), 30); }} />
-        <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm print:border-0 print:shadow-none">
-          <div role="tablist" aria-label="Result views" className="mb-3 flex flex-wrap gap-1 border-b border-slate-200 pb-2 print:hidden">
-            {TABS.map((t) => (
-              <button key={t} role="tab" type="button" aria-selected={tab === t} onClick={() => setTab(t)} className={`rounded-lg px-3 py-1.5 text-sm font-medium ${tab === t ? "bg-indigo-600 text-white" : "text-slate-700 hover:bg-slate-100"}`}>
-                {t}{t === "Questions" ? ` (${Math.min(7, draft.questions.length)})` : ""}
-              </button>
-            ))}
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <SourcePane draft={draft} selected={selected} onSelect={selectPoint} />
+        <section className="min-w-0 space-y-4 print:space-y-0">
+          <div className="print:hidden">
+            <Tabs tab={tab} setTab={setTab} counts={{ Review: draft.points.length, Questions: Math.min(7, draft.questions.length) }} />
           </div>
-          <div role="tabpanel" aria-label={tab}>
-            {tab === "Review" && <ReviewBoard draft={draft} selected={selected} onSelect={(id) => setSelected(id)} />}
+          <div role="tabpanel" id="tabpanel" aria-labelledby={`tab-${tab}`} key={tab} className="arrive">
+            {tab === "Review" && <ReviewBoard draft={draft} selected={selected} onSelect={setSelected} running={running} />}
             {tab === "Brief" && <BriefView draft={draft} />}
             {tab === "Checklist" && <ChecklistView draft={draft} />}
             {tab === "Questions" && <QuestionsView draft={draft} copy={copy} />}
-            {tab === "Agent trace" && (
-              <div className="space-y-2">
-                {s && <p className="text-xs text-slate-600">{s.rounds} tool rounds · {s.quotesVerified} quotes verified · {s.quotesRejected} rejected · {s.quotesFixed} fixed · {s.pointsChallenged} challenged · {s.pointsDemoted} demoted · {(s.ms / 1000).toFixed(1)} s</p>}
-                <TraceView items={draft.trace} />
-              </div>
-            )}
+            {tab === "Agent trace" && <TraceView draft={draft} />}
           </div>
         </section>
       </div>
@@ -271,10 +439,24 @@ function SourcePane({ draft, selected, onSelect }: { draft: Draft; selected: str
   const pieces: React.ReactNode[] = [];
   let cursor = 0;
   for (const m of marks) {
-    if (m.start < cursor) continue; // overlapping highlight: first one wins
+    if (m.start < cursor) continue; // overlapping highlight: the first one wins
     if (m.start > cursor) pieces.push(text.slice(cursor, m.start));
+    const isSel = selected === m.id;
     pieces.push(
-      <mark key={`${m.id}-${m.start}`} className={`cursor-pointer rounded px-0.5 underline decoration-2 underline-offset-2 ${STATUS_META[m.status].mark} ${selected === m.id ? "ring-2 ring-indigo-500" : ""}`} onClick={() => onSelect(m.id)} title={STATUS_META[m.status].label}>
+      <mark
+        key={`${m.id}-${m.start}-${showMasked}`}
+        role="button"
+        tabIndex={0}
+        onClick={() => onSelect(isSel ? null : m.id)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onSelect(isSel ? null : m.id);
+          }
+        }}
+        aria-pressed={isSel}
+        className={`hl hl-sweep ${STATUS_META[m.status].hl} cursor-pointer text-ink transition-shadow ${isSel ? "shadow-[0_2px_0_0_var(--color-ink)]" : "hover:shadow-[0_2px_0_0_var(--color-ink-3)]"}`}
+      >
         {text.slice(m.start, m.end)}
         <span className="sr-only"> ({STATUS_META[m.status].label})</span>
       </mark>,
@@ -285,29 +467,51 @@ function SourcePane({ draft, selected, onSelect }: { draft: Draft; selected: str
 
   const cov = draft.coverage;
   const accounted = cov ? cov.total - cov.unlinked.length : 0;
+  const pct = cov && cov.total ? Math.round((accounted / cov.total) * 100) : 0;
   const masked = draft.maskEntries.length;
   return (
-    <section className="min-w-0 space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:sticky lg:top-16 lg:self-start print:hidden">
-      <div className="flex items-center gap-2">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Original request</h2>
-        <label className="ml-auto flex items-center gap-1.5 text-xs text-slate-600">
-          <input type="checkbox" checked={showMasked} onChange={(e) => setShowMasked(e.target.checked)} className="accent-indigo-600" /> Show what the AI sees
+    <section aria-label="Original request" className="sheet min-w-0 self-start rounded-md lg:sticky lg:top-20 print:hidden">
+      <div className="flex items-center gap-3 border-b border-rule px-5 py-3">
+        <h2 className="text-sm font-semibold text-ink">The client’s words</h2>
+        <label className="ml-auto flex cursor-pointer items-center gap-2 text-xs text-ink-3">
+          <span>Show what the AI sees</span>
+          <span className="relative inline-flex">
+            <input type="checkbox" checked={showMasked} onChange={(e) => setShowMasked(e.target.checked)} className="peer sr-only" />
+            <span className="h-5 w-9 rounded-full bg-rule transition-colors peer-checked:bg-cobalt peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt" />
+            <span className="absolute left-0.5 top-0.5 size-4 rounded-full bg-white shadow transition-transform peer-checked:translate-x-4" />
+          </span>
         </label>
       </div>
-      <p className="whitespace-pre-wrap text-[15px] leading-7 text-slate-900">{pieces}</p>
-      <div className="flex flex-wrap gap-2 text-xs"><StatusChip status="confirmed" /><StatusChip status="unclear" /><span className="text-slate-500">Click a highlight to open its point.</span></div>
-      {cov && (
-        <div>
-          <div className="mb-1 flex justify-between text-xs text-slate-600"><span>Coverage</span><span>{accounted} of {cov.total} sentences accounted for{cov.noRequirement.length ? ` (${cov.noRequirement.length} “no requirement”)` : ""}</span></div>
-          <div className="h-2 overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuemin={0} aria-valuemax={cov.total} aria-valuenow={accounted} aria-label="Coverage"><div className="h-full bg-indigo-600 transition-all" style={{ width: `${cov.total ? (accounted / cov.total) * 100 : 0}%` }} /></div>
+      <p className="max-h-[55vh] overflow-y-auto whitespace-pre-wrap px-5 py-5 font-serif text-[18px] leading-[1.8] text-ink">{pieces}</p>
+      <div className="space-y-3 border-t border-rule px-5 py-4">
+        {cov && (
+          <div>
+            <div className="mb-1.5 flex items-baseline justify-between text-xs text-ink-3">
+              <span className="font-medium text-ink-2">Coverage</span>
+              <span className="tabular-nums">
+                {accounted} of {cov.total} sentences accounted for
+              </span>
+            </div>
+            <div className="h-1.5 overflow-hidden rounded-full bg-paper" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Sentences accounted for">
+              <div className={`h-full rounded-full transition-[width] duration-700 ${pct === 100 ? "bg-emerald-500" : "bg-cobalt"}`} style={{ width: `${pct}%` }} />
+            </div>
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-2 text-xs text-ink-3">
+          <StatusChip status="confirmed" />
+          <StatusChip status="unclear" />
+          <span>Select a highlight to open its point.</span>
         </div>
-      )}
-      <p className="text-xs text-slate-600"><Lock className="mr-1 inline size-3" aria-hidden />{masked ? `${masked} contact detail${masked === 1 ? "" : "s"} masked before analysis` : "Contact details are masked before analysis (none found here)"} · nothing is stored on a server</p>
+        <p className="flex items-center gap-1.5 text-xs text-ink-3">
+          <Lock className="size-3" aria-hidden />
+          {masked ? `${masked} contact ${masked === 1 ? "detail was" : "details were"} masked before the review` : "No contact details needed masking"}
+        </p>
+      </div>
     </section>
   );
 }
 
-/* ------------------------------ Reply merge (I2) ------------------------------ */
+/* ------------------------------ Client reply merge (I2) ------------------------------ */
 
 function ReplyPanel({ draft, onClose }: { draft: Draft; onClose: () => void }) {
   const [text, setText] = useState("");
@@ -327,52 +531,99 @@ function ReplyPanel({ draft, onClose }: { draft: Draft; onClose: () => void }) {
       return reconcile({ ...d, points, reply: { ...d.reply, decided: { ...d.reply.decided, [id]: v } } });
     });
   const pending = r?.proposals.filter((p) => !r.decided[p.id]) ?? [];
-  const applyFollowUps = () =>
-    update(draft.id, (d) => (d.reply ? { ...d, questions: [...d.questions.filter((q) => !d.reply!.followUps.some((f) => f.decisionId === q.decisionId)), ...d.reply.followUps] } : d));
+  const applyFollowUps = () => update(draft.id, (d) => (d.reply ? { ...d, questions: [...d.questions.filter((q) => !d.reply!.followUps.some((f) => f.decisionId === q.decisionId)), ...d.reply.followUps] } : d));
 
   return (
-    <section className="space-y-3 rounded-2xl border border-sky-200 bg-sky-50/40 p-4" aria-label="Client reply">
-      <div className="flex items-center gap-2"><h2 className="font-semibold">Client reply</h2><Button variant="ghost" className="ml-auto" onClick={onClose}>Close</Button></div>
+    <section className="arrive sheet space-y-4 rounded-md p-5" aria-label="Client reply">
+      <div className="flex items-center gap-2">
+        <h2 className="text-lg font-semibold">The client replied</h2>
+        <Button variant="ghost" className="ml-auto" onClick={onClose}>
+          Close
+        </Button>
+      </div>
       {!r || r.status === "error" ? (
         <>
           {r?.message && <Banner tone="warn">{r.message}</Banner>}
-          <label htmlFor="reply" className="sr-only">Paste the client’s reply</label>
-          <textarea id="reply" rows={5} value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste the client’s answer to your questions…" className="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm" />
-          <div className="flex items-center gap-2 text-xs text-slate-500">
-            <span>{text.length} / {MAX_REPLY_CHARS}</span>
-            <Button variant="primary" className="ml-auto" disabled={!text.trim() || text.length > MAX_REPLY_CHARS} onClick={() => { const m = maskText(text.trim()); void mergeReply(draft, { original: text.trim(), masked: m.masked, maskEntries: m.entries }); }}>Merge reply</Button>
+          <p className="text-sm text-ink-2">Paste their answer. The agent proposes changes, each quoting the reply, and nothing changes until you accept it.</p>
+          <label htmlFor="reply" className="sr-only">The client’s reply</label>
+          <textarea id="reply" rows={5} value={text} onChange={(e) => setText(e.target.value)} placeholder="“Yes, 15 January is the go-live date. Budget is around ₹40,000.”" className="w-full rounded-lg bg-paper p-4 font-serif text-[16px] leading-relaxed ring-1 ring-rule placeholder:italic placeholder:text-ink-3/70 focus:outline-none focus:ring-2 focus:ring-cobalt" />
+          <div className="flex items-center gap-2 text-xs text-ink-3">
+            <span className="tabular-nums">
+              {text.length.toLocaleString()} of {MAX_REPLY_CHARS.toLocaleString()} characters
+            </span>
+            <Button
+              variant="primary"
+              className="ml-auto"
+              disabled={!text.trim() || text.length > MAX_REPLY_CHARS}
+              onClick={() => {
+                const m = maskText(text.trim());
+                void mergeReply(draft, { original: text.trim(), masked: m.masked, maskEntries: m.entries });
+              }}
+            >
+              Merge the reply
+            </Button>
           </div>
         </>
       ) : (
         <>
-          <p className="text-sm text-slate-700">{r.status === "running" ? "The follow-up agent is reading the reply…" : `${r.proposals.length} proposed change${r.proposals.length === 1 ? "" : "s"}, each quoting the reply. Nothing changes until you accept it.`}</p>
-          {pending.length > 1 && <Button onClick={() => pending.forEach((p) => decide(p.id, "accepted"))}>Accept all ({pending.length})</Button>}
+          <p className="flex items-center gap-2 text-sm text-ink-2">
+            {r.status === "running" && <span className="pulse-dot size-2 rounded-full bg-cobalt" aria-hidden />}
+            {r.status === "running" ? "Reading the reply and matching it to open items." : r.proposals.length === 0 ? "The reply didn’t settle any open items." : `${r.proposals.length} proposed ${r.proposals.length === 1 ? "change" : "changes"}. Accept or reject each one.`}
+          </p>
+          {pending.length > 1 && <Button onClick={() => pending.forEach((p) => decide(p.id, "accepted"))}>Accept all {pending.length}</Button>}
           <ul className="space-y-2">
             {r.proposals.map((p) => {
               const before = draft.points.filter((x) => x.decisionId === p.decisionId && x.id !== p.id);
               const state = r.decided[p.id];
               return (
-                <li key={p.id} className="rounded-lg border border-slate-200 bg-white p-3 text-sm">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <StatusChip status={p.status} /> <strong>{p.claim}</strong> <SourceBadge source="reply" />
-                    {state ? <span className="ml-auto text-xs font-semibold uppercase text-slate-500">{state}</span> : (
-                      <span className="ml-auto flex gap-1"><Button variant="primary" onClick={() => decide(p.id, "accepted")}>Accept</Button><Button onClick={() => decide(p.id, "rejected")}>Reject</Button></span>
+                <li key={p.id} className="arrive grid gap-3 rounded-xl bg-paper p-4 text-sm md:grid-cols-2">
+                  <div>
+                    <p className="text-xs font-medium text-ink-3">Before</p>
+                    <p className="mt-1 text-ink-2 line-through decoration-pencil/50">{before.length ? before.map((b) => `${STATUS_META[b.status].label}: ${b.claim}`).join("; ") : "Nothing recorded"}</p>
+                  </div>
+                  <div>
+                    <p className="flex items-center gap-2 text-xs font-medium text-ink-3">
+                      After <SourceBadge source="reply" />
+                    </p>
+                    <p className="mt-1 flex items-center gap-2 font-medium text-ink">
+                      <StatusChip status={p.status} compact /> {p.claim}
+                    </p>
+                    <p className="mt-1 font-serif text-[15px] italic text-ink-2">“{p.quote}”</p>
+                  </div>
+                  <div className="flex items-center gap-2 md:col-span-2">
+                    {state ? (
+                      <span className={`text-xs font-semibold ${state === "accepted" ? "text-emerald-700" : "text-ink-3"}`}>{state === "accepted" ? "Accepted" : "Rejected"}</span>
+                    ) : (
+                      <>
+                        <Button variant="primary" onClick={() => decide(p.id, "accepted")}>
+                          Accept
+                        </Button>
+                        <Button onClick={() => decide(p.id, "rejected")}>Reject</Button>
+                      </>
                     )}
                   </div>
-                  <p className="mt-1 text-slate-700">Reply said: “{p.quote}”</p>
-                  <p className="mt-1 text-xs text-slate-500">Before: {before.length ? before.map((b) => `${STATUS_META[b.status].label} — ${b.claim}`).join("; ") : "nothing recorded"}</p>
                 </li>
               );
             })}
           </ul>
           {r.status === "done" && r.followUps.length > 0 && (
-            <div className="rounded-lg bg-white p-3 text-sm ring-1 ring-slate-200">
-              <p className="font-medium">Follow-up questions</p>
-              <ol className="ml-5 list-decimal">{r.followUps.map((q) => <li key={q.id}>{q.text}</li>)}</ol>
-              <Button className="mt-2" onClick={applyFollowUps}>Add to question pack</Button>
+            <div className="rounded-xl bg-cobalt-wash p-4 text-sm">
+              <p className="font-semibold">Follow-up questions</p>
+              <ol className="ml-5 mt-1 list-decimal space-y-1">
+                {r.followUps.map((q) => (
+                  <li key={q.id}>{q.text}</li>
+                ))}
+              </ol>
+              <Button className="mt-3" onClick={applyFollowUps}>
+                Add to the question list
+              </Button>
             </div>
           )}
-          {r.status === "done" && <Button variant="ghost" onClick={() => update(draft.id, (d) => ({ ...d, reply: null }))}>Paste another reply</Button>}
+          {r.status === "done" && (
+            <Button variant="ghost" onClick={() => update(draft.id, (d) => ({ ...d, reply: null }))}>
+              Paste another reply
+            </Button>
+          )}
         </>
       )}
     </section>
