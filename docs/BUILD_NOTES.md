@@ -33,3 +33,4 @@ Source of truth for the product: the Round 1 plan (`C:\Users\Dell\OneDrive\Docum
 ## Round 3 (17 Dec 2026)
 - Agent switched from Claude to Gemini free tier (zero cost): `core/agent/llm.ts` is a fetch-based Gemini client; `run.ts` is a self-hosted loop (10 rounds, 60 s, token budget), Zod validates every tool call; skeptic uses JSON output on Flash-Lite. Tests script the model (`tests/agent.test.ts`).
 - CI: `typecheck` runs `next typegen` first (LayoutProps types).
+- Model choice measured live on 17 Dec: 3.8 Flash (the -latest alias) 6–20 s per call, 3.5 Flash ~35 s, 3.5 Flash-Lite 0.5–5 s. Live bakery run on Flash-Lite: finished, 8 rounds, 22 s, 11 quotes verified, skeptic demoted the launch-event date.
