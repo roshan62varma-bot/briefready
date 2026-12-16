@@ -132,7 +132,10 @@ async function drive(ctx: RunContext, system: string, userMessage: string, opts:
       }
     }
   } catch (err) {
-    if (timedOut) limit = "time";
+    if (timedOut) {
+      limit = "time";
+      ctx.emit({ type: "note", text: `Time limit reached after ${ctx.round} model round(s). Keeping verified results; Safe Mode fills the rest.` });
+    }
     else if (opts.signal.aborted) limit = "stopped";
     else {
       limit = "error";

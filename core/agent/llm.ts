@@ -32,6 +32,8 @@ export interface GenerateRequest {
   /** JSON output: the model must return JSON matching this schema. */
   responseJsonSchema?: Record<string, unknown>;
   maxOutputTokens?: number;
+  /** Thinking depth. Low keeps each call fast enough for the 60 s run limit. */
+  thinking?: "minimal" | "low" | "medium" | "high";
 }
 
 export interface GenerateResult {
@@ -72,17 +74,22 @@ export function toGeminiSchema(schema: z.ZodType): Record<string, unknown> {
   return clean(raw) as Record<string, unknown>;
 }
 
+/** Models that rejected thinkingLevel (older generations): we stop sending it to them. */
+const noThinkingLevel = new Set<string>();
+
 export function createGeminiClient(apiKey: string, opts: { timeoutMs?: number; retries?: number } = {}): LlmClient {
   const timeoutMs = opts.timeoutMs ?? 55_000;
   const retries = opts.retries ?? 1;
   return {
     async generate(req, signal) {
+      const thinking = req.thinking ?? ((process.env.GEMINI_THINKING as GenerateRequest["thinking"]) || "low");
       const body = {
         systemInstruction: { parts: [{ text: req.system }] },
         contents: req.contents,
         ...(req.tools?.length ? { tools: [{ functionDeclarations: req.tools }], toolConfig: { functionCallingConfig: { mode: "AUTO" } } } : {}),
         generationConfig: {
           maxOutputTokens: req.maxOutputTokens ?? 8192,
+          ...(noThinkingLevel.has(req.model) ? {} : { thinkingConfig: { thinkingLevel: thinking } }),
           ...(req.responseJsonSchema ? { responseMimeType: "application/json", responseJsonSchema: req.responseJsonSchema } : {}),
         },
       };
@@ -107,12 +114,22 @@ export function createGeminiClient(apiKey: string, opts: { timeoutMs?: number; r
             usage: { input: u.promptTokenCount ?? 0, cached: u.cachedContentTokenCount ?? 0, output: (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0) },
           };
         }
+        const detail = await res.text().catch(() => "");
+        // Older models reject thinkingLevel: drop it and retry once (not counted as a retry).
+        if (res.status === 400 && /thinking/i.test(detail) && !noThinkingLevel.has(req.model)) {
+          noThinkingLevel.add(req.model);
+          delete (body.generationConfig as Record<string, unknown>).thinkingConfig;
+          attempt--;
+          continue;
+        }
         // Free tier: one short retry on rate limit or overload; never log the body (it may echo the request).
         if ((res.status === 429 || res.status === 503 || res.status === 500) && attempt < retries && !signal.aborted) {
           await new Promise((r) => setTimeout(r, 2000));
           continue;
         }
-        throw new LlmError(res.status, `Model API error ${res.status}`);
+        // Google's status code word only (e.g. RESOURCE_EXHAUSTED); the body is never logged in full.
+        const code = /"status":\s*"([A-Z_]+)"/.exec(detail)?.[1];
+        throw new LlmError(res.status, `Model API error ${res.status}${code ? ` ${code}` : ""}`);
       }
     },
   };

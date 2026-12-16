@@ -47,6 +47,7 @@ export function createSkeptic(client: LlmClient, model = SKEPTIC_MODEL): Skeptic
         model,
         system: SYSTEM,
         maxOutputTokens: 4000,
+        thinking: "minimal",
         responseJsonSchema: toGeminiSchema(VerdictsSchema),
         contents: [{ role: "user", parts: [{ text: `<points>\n${JSON.stringify(items, null, 1)}\n</points>` }] }],
       },
