@@ -94,12 +94,21 @@ export function createGeminiClient(apiKey: string, opts: { timeoutMs?: number; r
         },
       };
       for (let attempt = 0; ; attempt++) {
-        const res = await fetch(`${GEMINI_BASE}/models/${encodeURIComponent(req.model)}:generateContent`, {
+        const t0 = Date.now();
+        // Metrics only (never the request or response text).
+        const metric = (data: Record<string, unknown>) => console.info(JSON.stringify({ evt: "llm", model: req.model, attempt, ms: Date.now() - t0, ...data }));
+        let res: Response;
+        try {
+          res = await fetch(`${GEMINI_BASE}/models/${encodeURIComponent(req.model)}:generateContent`, {
           method: "POST",
           headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify(body),
           signal: AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]),
-        });
+          });
+        } catch (err) {
+          metric({ status: "fetch_failed", error: err instanceof Error ? err.name : "unknown" });
+          throw err;
+        }
         if (res.ok) {
           const data = (await res.json()) as {
             candidates?: { content?: Content; finishReason?: string }[];
@@ -108,6 +117,7 @@ export function createGeminiClient(apiKey: string, opts: { timeoutMs?: number; r
           };
           const c = data.candidates?.[0];
           const u = data.usageMetadata ?? {};
+          metric({ status: res.status, finish: c?.finishReason, parts: c?.content?.parts?.length ?? 0, in: u.promptTokenCount, out: u.candidatesTokenCount, think: u.thoughtsTokenCount });
           return {
             content: { role: "model", parts: c?.content?.parts ?? [] },
             finishReason: c?.finishReason ?? data.promptFeedback?.blockReason ?? "OTHER",
@@ -115,6 +125,7 @@ export function createGeminiClient(apiKey: string, opts: { timeoutMs?: number; r
           };
         }
         const detail = await res.text().catch(() => "");
+        metric({ status: res.status, code: /"status":\s*"([A-Z_]+)"/.exec(detail)?.[1], thinkingField: /thinking/i.test(detail) });
         // Older models reject thinkingLevel: drop it and retry once (not counted as a retry).
         if (res.status === 400 && /thinking/i.test(detail) && !noThinkingLevel.has(req.model)) {
           noThinkingLevel.add(req.model);
