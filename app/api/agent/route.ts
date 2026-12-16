@@ -23,7 +23,6 @@ export async function POST(req: Request) {
       client: makeClient(),
       emit,
       signal,
-      effort: (process.env.AGENT_EFFORT as "low" | "medium" | "high" | undefined) ?? "medium",
     });
     logRun("review", { finished: r.finished, limit: r.limit, filled: r.filledByRules, ...r.ctx.stats });
   });

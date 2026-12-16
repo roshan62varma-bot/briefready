@@ -1,10 +1,11 @@
 /**
- * The agent loop: Claude Opus 5.5 run by the Anthropic TypeScript SDK's tool
- * runner over our six tools, with hard limits (10 tool rounds, a token budget,
- * 60 s). On a limit, verified partial results are kept and Safe Mode fills
- * the rest. Stateless: nothing is stored after the run.
+ * The agent loop: a Gemini model (free tier; Round 3 plan change from Claude
+ * Opus 5.5) calling our six tools in a self-hosted loop, with hard limits
+ * (10 tool rounds, a token budget, 60 s). Tool inputs are validated with Zod
+ * before they run. On a limit, verified partial results are kept and Safe Mode
+ * fills the rest. Stateless: nothing is stored after the run.
  */
-import Anthropic from "@anthropic-ai/sdk";
+import { z } from "zod";
 import { decisionsFor, detectProjectType } from "../catalogue/catalogue";
 import { buildMissingPoints, computeCoverage } from "../coverage";
 import { fillTemplateQuestions } from "../questions";
@@ -12,11 +13,12 @@ import { scanText } from "../rules/scan";
 import { safeModeReview } from "../safe-mode";
 import type { AgentEvent, LimitReason, Point, ProjectType } from "../schemas";
 import { createContext, type ExistingPoint, type RunContext } from "./context";
+import { LlmError, REFUSAL_REASONS, declarations, type AgentTool, type Content, type LlmClient, type Part } from "./llm";
 import { REPLY_SYSTEM, REVIEW_SYSTEM, replyUserMessage, reviewUserMessage } from "./prompt";
 import { createSkeptic, type Skeptic } from "./skeptic";
 import { createTools } from "../tools/tools";
 
-export const AGENT_MODEL = "claude-opus-5-5";
+export const AGENT_MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
 
 export interface AgentLimits {
   maxRounds: number;
@@ -27,12 +29,12 @@ export interface AgentLimits {
 export const DEFAULT_LIMITS: AgentLimits = { maxRounds: 10, timeMs: 60_000, tokenBudget: 400_000 };
 
 export interface RunOptions {
-  client: Anthropic;
+  client: LlmClient;
   emit: (e: AgentEvent) => void;
   signal: AbortSignal;
   limits?: Partial<AgentLimits>;
-  effort?: "low" | "medium" | "high";
   skeptic?: Skeptic;
+  model?: string;
 }
 
 export interface RunSummary {
@@ -40,6 +42,36 @@ export interface RunSummary {
   limit: LimitReason | null;
   filledByRules: boolean;
   ctx: RunContext;
+}
+
+/**
+ * Validate the model's arguments strictly. Gemini sometimes omits a nullable
+ * field instead of sending null, so missing top-level keys are retried as null.
+ */
+export function parseArgs(schema: z.ZodType, args: Record<string, unknown>): { ok: true; data: unknown } | { ok: false; error: string } {
+  const first = schema.safeParse(args);
+  if (first.success) return { ok: true, data: first.data };
+  if (schema instanceof z.ZodObject) {
+    const filled = { ...args };
+    for (const k of Object.keys(schema.shape)) if (!(k in filled)) filled[k] = null;
+    const second = schema.safeParse(filled);
+    if (second.success) return { ok: true, data: second.data };
+  }
+  return { ok: false, error: z.prettifyError(first.error).slice(0, 600) };
+}
+
+async function callTool(tools: AgentTool[], name: string, args: Record<string, unknown>): Promise<Record<string, unknown>> {
+  const tool = tools.find((t) => t.name === name);
+  if (!tool) return { error: `Unknown tool ${name}. Use one of: ${tools.map((t) => t.name).join(", ")}.` };
+  const parsed = parseArgs(tool.inputSchema, args);
+  if (!parsed.ok) return { error: `Invalid arguments for ${name}: ${parsed.error}` };
+  const out = await tool.run(parsed.data as never);
+  try {
+    const v = JSON.parse(out) as unknown;
+    return v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : { result: v };
+  } catch {
+    return { result: out };
+  }
 }
 
 async function drive(ctx: RunContext, system: string, userMessage: string, opts: RunOptions): Promise<{ finished: boolean; limit: LimitReason | null }> {
@@ -56,48 +88,55 @@ async function drive(ctx: RunContext, system: string, userMessage: string, opts:
 
   const skeptic = opts.skeptic ?? createSkeptic(opts.client);
   const tools = createTools(ctx, skeptic, controller.signal);
+  const decls = declarations(tools);
+  const model = opts.model ?? AGENT_MODEL;
+  // Privacy: the history lives only in this function for the length of the run.
+  const contents: Content[] = [{ role: "user", parts: [{ text: userMessage }] }];
   let limit: LimitReason | null = null;
 
   try {
-    const runner = opts.client.beta.messages.toolRunner(
-      {
-        model: AGENT_MODEL,
-        max_tokens: 16000,
-        max_iterations: limits.maxRounds,
-        thread: false, // privacy: send history each turn, keep no server-side thread
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
-        cache_control: { type: "ephemeral" },
-        output_config: { effort: opts.effort ?? "medium" },
-        system,
-        tools,
-        messages: [{ role: "user", content: userMessage }],
-      },
-      { signal: controller.signal },
-    );
-
-    for await (const message of runner) {
+    while (!ctx.finished) {
+      if (ctx.round >= limits.maxRounds) {
+        limit = "rounds";
+        break;
+      }
+      const r = await opts.client.generate({ model, system, contents, tools: decls, maxOutputTokens: 8192 }, controller.signal);
       ctx.round++;
       ctx.stats.rounds = ctx.round;
-      ctx.stats.inputTokens += (message.usage.input_tokens ?? 0) + (message.usage.cache_read_input_tokens ?? 0) + (message.usage.cache_creation_input_tokens ?? 0);
-      ctx.stats.cacheReadTokens += message.usage.cache_read_input_tokens ?? 0;
-      ctx.stats.outputTokens += message.usage.output_tokens ?? 0;
-      if (message.stop_reason === "refusal") {
+      ctx.stats.inputTokens += r.usage.input;
+      ctx.stats.cacheReadTokens += r.usage.cached;
+      ctx.stats.outputTokens += r.usage.output;
+      if (REFUSAL_REASONS.has(r.finishReason)) {
         limit = "refusal";
         break;
       }
-      if (ctx.stats.inputTokens + ctx.stats.outputTokens > limits.tokenBudget) {
+      // Keep the model turn exactly as returned (thought signatures must round-trip).
+      contents.push(r.content);
+      const calls = r.content.parts.filter((p): p is Extract<Part, { functionCall: unknown }> => "functionCall" in p);
+      if (calls.length === 0) {
+        if (ctx.finished) break;
+        // The model stopped talking without passing the goal check: nudge once per round.
+        contents.push({ role: "user", parts: [{ text: "The review is not finished. Continue with the tools and call finish_review when every exit check passes." }] });
+        continue;
+      }
+      const responses: Part[] = [];
+      for (const c of calls) {
+        if (controller.signal.aborted) break;
+        const response = await callTool(tools, c.functionCall.name, c.functionCall.args ?? {});
+        responses.push({ functionResponse: { name: c.functionCall.name, response, ...(c.functionCall.id ? { id: c.functionCall.id } : {}) } });
+      }
+      contents.push({ role: "user", parts: responses });
+      if (ctx.stats.inputTokens + ctx.stats.outputTokens > limits.tokenBudget && !ctx.finished) {
         limit = "tokens";
         break;
       }
     }
-    if (!ctx.finished && !limit && ctx.round >= limits.maxRounds) limit = "rounds";
   } catch (err) {
     if (timedOut) limit = "time";
     else if (opts.signal.aborted) limit = "stopped";
     else {
       limit = "error";
-      const msg = err instanceof Anthropic.APIError ? `Model API error ${err.status ?? ""}`.trim() : "Agent error";
+      const msg = err instanceof LlmError ? err.message : "Agent error";
       ctx.emit({ type: "note", text: `${msg}. Keeping verified results; Safe Mode fills the rest.` });
     }
   } finally {

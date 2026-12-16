@@ -208,8 +208,8 @@ function Footer() {
             <p className="mt-1 leading-relaxed">Reviews are saved in this browser only. Delete them any time from Saved reviews.</p>
           </li>
           <li>
-            <p className="font-semibold text-ink">Analysed by Claude</p>
-            <p className="mt-1 leading-relaxed">The masked text is sent to Anthropic’s API for the review, under Anthropic’s commercial terms.</p>
+            <p className="font-semibold text-ink">Analysed by Google Gemini</p>
+            <p className="mt-1 leading-relaxed">Only the masked text is sent to Google’s Gemini API (free tier). Google may use free-tier inputs to improve its products, so don’t paste anything confidential even after masking.</p>
           </li>
         </ul>
       </div>

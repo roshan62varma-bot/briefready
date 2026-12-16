@@ -7,7 +7,7 @@ The hackathon rules ask teams to disclose templates, boilerplate, reused code an
 - **Significant AI assistance was used to write this code.** Most of the application code, tests and documentation were generated with Claude Code (Anthropic), running Claude Opus 5.5, under the direction of the team. The team set the plan, the requirements and the design decisions, reviewed the output, and ran the tests.
 - Commits written with AI assistance carry a `Co-Authored-By: Claude` trailer, so the commit history shows it.
 - The Round 1 plan was also drafted with Claude’s help and reviewed by the team (stated in its Appendix C).
-- The product itself calls the Anthropic API at run time: Claude Opus 5.5 is the review agent and Claude Sonnet 5.5 is the skeptic.
+- The product itself calls the Google Gemini API at run time (free tier): Gemini Flash is the review agent and Gemini Flash-Lite is the skeptic. **Plan change in Round 3:** the Round 1 and 2 plan named Claude Opus 5.5 and Sonnet 5.5; the team switched to Gemini's free tier so the public demo costs nothing. The tools, verifier, gate, catalogue and coverage are unchanged. Trade-off: Google may use free-tier inputs to improve its products, which the in-app privacy note states.
 
 ## Templates and boilerplate
 
@@ -20,7 +20,6 @@ All dependencies are open-source packages installed from npm and listed in `pack
 | Package | Use | Licence |
 |---|---|---|
 | next, react, react-dom | Framework | MIT |
-| @anthropic-ai/sdk | Claude API client and tool runner | MIT |
 | zod | Schemas shared by server, tools and UI | MIT |
 | zustand | Browser state and localStorage persistence | MIT |
 | chrono-node | Date detection in the rule engine | MIT |

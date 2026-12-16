@@ -29,3 +29,7 @@ Source of truth for the product: the Round 1 plan (`C:\Users\Dell\OneDrive\Docum
 - Tests: 24 unit (Vitest) + 16 e2e (Playwright, desktop + mobile, axe zero violations, forced Limited mode). CI workflow in .github/workflows/ci.yml. README + DISCLOSURES.md written (55fd9f1).
 - Run e2e against a separate port so the user's server is untouched: `E2E_PORT=3100 npx playwright test`.
 - Open: live agent never run (no key yet); 40-request golden set needs team labelling (do not fabricate labels); GitHub repo + Vercel deploy need the user's OK; Round 2 write-ups and contribution statements.
+
+## Round 3 (17 Dec 2026)
+- Agent switched from Claude to Gemini free tier (zero cost): `core/agent/llm.ts` is a fetch-based Gemini client; `run.ts` is a self-hosted loop (10 rounds, 60 s, token budget), Zod validates every tool call; skeptic uses JSON output on Flash-Lite. Tests script the model (`tests/agent.test.ts`).
+- CI: `typecheck` runs `next typegen` first (LayoutProps types).

@@ -4,7 +4,7 @@
  *
  *   load_catalogue · record_point · challenge_points · check_coverage · draft_question · finish_review
  */
-import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { defineTool } from "../agent/llm";
 import { z } from "zod";
 import { decisionsFor, getDecision } from "../catalogue/catalogue";
 import { buildMissingPoints, computeCoverage } from "../coverage";
@@ -73,10 +73,9 @@ export function createTools(ctx: RunContext, skeptic: Skeptic, signal: AbortSign
     if (!ctx.catalogueLoaded) throw new Error("Call load_catalogue first.");
   };
 
-  const load_catalogue = betaZodTool({
+  const load_catalogue = defineTool({
     name: "load_catalogue",
     description: "Load the closed list of decisions this project type must settle. Call this first, once. Read-only.",
-    strict: true,
     inputSchema: z.strictObject({ project_type: z.enum(PROJECT_TYPES).describe("Project type you judge from the text. Use the user's choice if one was given.") }),
     run: traced(ctx, "load_catalogue", (i) => i.project_type, async (input) => {
       if (!ctx.catalogueLoaded && !ctx.existing.length) ctx.type = input.project_type;
@@ -97,11 +96,10 @@ export function createTools(ctx: RunContext, skeptic: Skeptic, signal: AbortSign
     }),
   });
 
-  const record_point = betaZodTool({
+  const record_point = defineTool({
     name: "record_point",
     description:
       "The ONLY way to add a point. Give the decision id, status (confirmed or unclear), a short claim, and the client's exact words as quote. The tool verifies the quote against the text and runs the confirmation gate. Returns accepted, demoted (stored as unclear) or rejected (not stored — fix it and call again). Use replace_id to correct a point you already recorded.",
-    strict: true,
     inputSchema: z.strictObject({
       decision_id: z.string().describe("A decision id from load_catalogue."),
       status: z.enum(["confirmed", "unclear"]),
@@ -183,10 +181,9 @@ export function createTools(ctx: RunContext, skeptic: Skeptic, signal: AbortSign
     }),
   });
 
-  const challenge_points = betaZodTool({
+  const challenge_points = defineTool({
     name: "challenge_points",
     description: "Run the skeptic sub-agent over every Confirmed point not yet challenged. Points it finds inferred are demoted to Unclear (IMPLIED). You cannot overrule it.",
-    strict: true,
     inputSchema: z.strictObject({}),
     run: traced(ctx, "challenge_points", () => "skeptic reviews confirmed points", async () => {
       requireCatalogue();
@@ -241,10 +238,9 @@ export function createTools(ctx: RunContext, skeptic: Skeptic, signal: AbortSign
     }),
   });
 
-  const check_coverage = betaZodTool({
+  const check_coverage = defineTool({
     name: "check_coverage",
     description: "Check that every sentence is linked to a point or marked as carrying no requirement, and compute Missing decisions (by code). Mark greetings/thanks/pure context via no_requirement.",
-    strict: true,
     inputSchema: z.strictObject({
       no_requirement: z.array(z.strictObject({ sentence: z.number().int(), why: z.string() })).describe("Sentences that carry no requirement (greeting, thanks, sign-off). Empty array if none."),
     }),
@@ -271,10 +267,9 @@ export function createTools(ctx: RunContext, skeptic: Skeptic, signal: AbortSign
     }),
   });
 
-  const draft_question = betaZodTool({
+  const draft_question = defineTool({
     name: "draft_question",
     description: "Add one plain, polite question for the client about an open decision. Must be a question, at most 35 words, and add no numbers, dates or contacts not in the text. One question per decision (calling again replaces it).",
-    strict: true,
     inputSchema: z.strictObject({
       decision_id: z.string(),
       question: z.string(),
@@ -294,10 +289,9 @@ export function createTools(ctx: RunContext, skeptic: Skeptic, signal: AbortSign
     }),
   });
 
-  const finish_review = betaZodTool({
+  const finish_review = defineTool({
     name: "finish_review",
     description: "Goal check. Call when you believe the review is complete. Ends the run only if every exit check passes; otherwise lists what is still open.",
-    strict: true,
     inputSchema: z.strictObject({}),
     run: traced(ctx, "finish_review", () => "goal check", async () => {
       requireCatalogue();

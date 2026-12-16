@@ -1,9 +1,9 @@
 /**
  * API guards: same-origin check, per-IP rate limit, body size cap, SSE helper.
  * The rate limit is in-memory per server instance (no database by design);
- * also set a spend limit on the Anthropic account.
+ * the Gemini free tier also caps requests per minute on Google's side.
  */
-import Anthropic from "@anthropic-ai/sdk";
+import { createGeminiClient, type LlmClient } from "@/core/agent/llm";
 import type { AgentEvent } from "@/core/schemas";
 
 const WINDOW_MS = 10 * 60_000;
@@ -97,11 +97,11 @@ export async function readJson(req: Request, maxBytes = 64_000): Promise<unknown
 }
 
 export function agentConfigured(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY);
+  return Boolean(process.env.GEMINI_API_KEY);
 }
 
-export function makeClient(): Anthropic {
-  return new Anthropic({ maxRetries: 1, timeout: 55_000 });
+export function makeClient(): LlmClient {
+  return createGeminiClient(process.env.GEMINI_API_KEY ?? "", { retries: 1, timeoutMs: 55_000 });
 }
 
 export function jsonError(status: number, code: string, message: string) {

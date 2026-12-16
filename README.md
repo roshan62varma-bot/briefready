@@ -29,7 +29,7 @@ The guarantees are enforced by code the agent must go through, not by the prompt
 
 1. **Nothing invented.** `record_point` is the only way to add a point. It rejects any quote that is not an exact span of the request, and a four-check gate (marked confirmed, quote found, no vague or conditional wording, every number and date in the claim appears in the quote) demotes anything that fails to Unclear.
 2. **Nothing dropped.** `check_coverage` links every sentence to a point or marks it “no requirement”. Missing decisions are computed by code from a closed decision catalogue, never by the model.
-3. **A second opinion.** A skeptic model (Claude Sonnet 5.5) asks of each confirmed point: “stated or inferred?” Inferred points are demoted, and the agent cannot overrule it. If the skeptic is unavailable, points are demoted (fail closed).
+3. **A second opinion.** A second, lighter skeptic model (Gemini Flash-Lite) asks of each confirmed point: “stated or inferred?” Inferred points are demoted, and the agent cannot overrule it. If the skeptic is unavailable, points are demoted (fail closed).
 4. **You decide.** The browser re-verifies every quote it receives, and everything stays editable.
 
 Limits per run: 10 tool rounds, 60 seconds and a token budget. When a limit is hit, verified results are kept and the rule engine fills the rest.
@@ -43,10 +43,10 @@ mask emails/phones/links  ─┐
 split sentences            │  POST /api/agent  ─▶ guards: same-origin, Zod, size cap, rate limit
 rule scan (instant hints)  │  (masked text)       │
                            │                      ▼
-                           │                   Claude Opus 5.5 tool runner (strict Zod tools)
+                           │                   Gemini Flash agent loop (Zod-validated tools)
                            │                     load_catalogue · record_point · challenge_points
                            │                     check_coverage · draft_question · finish_review
-                           │                      │            └─ skeptic: Claude Sonnet 5.5
+                           │                      │            └─ skeptic: Gemini Flash-Lite
 re-verify quotes  ◀────────┘  ◀── SSE stream ─────┘
 render board / brief / questions
 store drafts in localStorage
@@ -58,7 +58,7 @@ store drafts in localStorage
 
 ## Tech stack
 
-TypeScript, Next.js 16 (App Router), React 19, Tailwind CSS 4, Zustand, Zod, Anthropic TypeScript SDK (tool runner), chrono-node, fastest-levenshtein, `Intl.Segmenter`, lucide-react, Vitest, Playwright with axe-core, GitHub Actions.
+TypeScript, Next.js 16 (App Router), React 19, Tailwind CSS 4, Zustand, Zod, Google Gemini API (REST, free tier), chrono-node, fastest-levenshtein, `Intl.Segmenter`, lucide-react, Vitest, Playwright with axe-core, GitHub Actions.
 
 ## Run it locally
 
@@ -66,7 +66,7 @@ Requires Node.js 22 or later.
 
 ```bash
 npm install
-cp .env.example .env.local   # then paste your Anthropic API key into .env.local
+cp .env.example .env.local   # then paste your Gemini API key (Google AI Studio) into .env.local
 npm run build && npm start   # http://localhost:3000
 ```
 
@@ -74,7 +74,8 @@ Without a key the app runs in Limited mode (rule engine only).
 
 | Variable | Purpose | Default |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Enables the AI agent | none (Limited mode) |
+| `GEMINI_API_KEY` | Enables the AI agent | none (Limited mode) |
+| `GEMINI_MODEL` / `GEMINI_SKEPTIC_MODEL` | Override the agent / skeptic model | `gemini-flash-latest` / `gemini-flash-lite-latest` |
 | `AGENT_EFFORT` | `low`, `medium` or `high` | `medium` |
 | `RATE_LIMIT_RUNS` | Runs per client per 10 minutes | `12` |
 | `RATE_LIMIT_GLOBAL_RUNS` | Runs per server instance per 10 minutes | `300` |
