@@ -64,7 +64,8 @@ export default function App() {
       </a>
       <Header health={health} inWorkspace={!!current} hydrated={hydrated} />
       <main id="main" className="flex-1">
-        {!hydrated ? <div className="h-[60vh]" aria-busy="true" /> : current ? <Workspace draft={current} health={health} copy={copy} /> : <Landing health={health} />}
+        {/* Server render (and no-JS visitors) get the landing page; a saved review in localStorage opens after hydration. */}
+        {hydrated && current ? <Workspace draft={current} health={health} copy={copy} /> : <Landing health={health} />}
       </main>
       <Footer />
       {toast && (
