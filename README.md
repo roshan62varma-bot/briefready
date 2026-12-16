@@ -29,7 +29,7 @@ The guarantees are enforced by code the agent must go through, not by the prompt
 
 1. **Nothing invented.** `record_point` is the only way to add a point. It rejects any quote that is not an exact span of the request, and a four-check gate (marked confirmed, quote found, no vague or conditional wording, every number and date in the claim appears in the quote) demotes anything that fails to Unclear.
 2. **Nothing dropped.** `check_coverage` links every sentence to a point or marks it “no requirement”. Missing decisions are computed by code from a closed decision catalogue, never by the model.
-3. **A second opinion.** A second, lighter skeptic model (Gemini Flash-Lite) asks of each confirmed point: “stated or inferred?” Inferred points are demoted, and the agent cannot overrule it. If the skeptic is unavailable, points are demoted (fail closed).
+3. **A second opinion.** A second, lighter skeptic model (Gemini 3.5 Flash-Lite) asks of each confirmed point: “stated or inferred?” Inferred points are demoted, and the agent cannot overrule it. If the skeptic is unavailable, points are demoted (fail closed).
 4. **You decide.** The browser re-verifies every quote it receives, and everything stays editable.
 
 Limits per run: 10 tool rounds, 60 seconds and a token budget. When a limit is hit, verified results are kept and the rule engine fills the rest.
@@ -43,10 +43,10 @@ mask emails/phones/links  ─┐
 split sentences            │  POST /api/agent  ─▶ guards: same-origin, Zod, size cap, rate limit
 rule scan (instant hints)  │  (masked text)       │
                            │                      ▼
-                           │                   Gemini Flash agent loop (Zod-validated tools)
+                           │                   Gemini 3.5 Flash agent loop (Zod-validated tools)
                            │                     load_catalogue · record_point · challenge_points
                            │                     check_coverage · draft_question · finish_review
-                           │                      │            └─ skeptic: Gemini Flash-Lite
+                           │                      │            └─ skeptic: Gemini 3.5 Flash-Lite
 re-verify quotes  ◀────────┘  ◀── SSE stream ─────┘
 render board / brief / questions
 store drafts in localStorage
@@ -75,7 +75,7 @@ Without a key the app runs in Limited mode (rule engine only).
 | Variable | Purpose | Default |
 |---|---|---|
 | `GEMINI_API_KEY` | Enables the AI agent | none (Limited mode) |
-| `GEMINI_MODEL` / `GEMINI_SKEPTIC_MODEL` | Override the agent / skeptic model | `gemini-flash-latest` / `gemini-flash-lite-latest` |
+| `GEMINI_MODEL` / `GEMINI_SKEPTIC_MODEL` | Override the agent / skeptic model | `gemini-3.5-flash` / `gemini-3.5-flash-lite` |
 | `AGENT_EFFORT` | `low`, `medium` or `high` | `medium` |
 | `RATE_LIMIT_RUNS` | Runs per client per 10 minutes | `12` |
 | `RATE_LIMIT_GLOBAL_RUNS` | Runs per server instance per 10 minutes | `300` |

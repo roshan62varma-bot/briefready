@@ -19,7 +19,7 @@ export interface SkepticVerdict {
 }
 export type Skeptic = (items: SkepticItem[], signal: AbortSignal) => Promise<SkepticVerdict[]>;
 
-export const SKEPTIC_MODEL = process.env.GEMINI_SKEPTIC_MODEL || "gemini-flash-lite-latest";
+export const SKEPTIC_MODEL = process.env.GEMINI_SKEPTIC_MODEL || "gemini-3.5-flash-lite";
 
 const VerdictsSchema = z.object({
   verdicts: z.array(

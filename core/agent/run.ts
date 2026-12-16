@@ -18,7 +18,7 @@ import { REPLY_SYSTEM, REVIEW_SYSTEM, replyUserMessage, reviewUserMessage } from
 import { createSkeptic, type Skeptic } from "./skeptic";
 import { createTools } from "../tools/tools";
 
-export const AGENT_MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
+export const AGENT_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
 
 export interface AgentLimits {
   maxRounds: number;
