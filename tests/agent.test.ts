@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { parseArgs, runReview } from "@/core/agent/run";
+import { parseArgs, runReplyMerge, runReview } from "@/core/agent/run";
 import { toGeminiSchema, type Content, type GenerateRequest, type GenerateResult, type LlmClient } from "@/core/agent/llm";
 import type { Skeptic } from "@/core/agent/skeptic";
 import type { AgentEvent } from "@/core/schemas";
@@ -130,6 +130,36 @@ describe("agent loop (scripted model)", () => {
     await run(client, undefined, { maxRounds: 2 });
     expect(client.requests[0]!.tools!.map((t) => t.name)).toEqual(["load_catalogue", "record_point", "challenge_points", "check_coverage", "draft_question", "finish_review"]);
     expect(client.requests[1]!.contents[1]!.role).toBe("model");
+  });
+});
+
+describe("reply merge (I2, scripted model)", () => {
+  it("merges with quotes from the reply only and drafts a follow-up question", async () => {
+    const reply = "Hi, the deadline is 10 January. Budget is around 50k, we can discuss.";
+    const events: AgentEvent[] = [];
+    const client = scripted([
+      [{ name: "load_catalogue", args: { project_type: "website" } }],
+      [
+        point("deadline", "confirmed", "Deadline: 10 January", "the deadline is 10 January"),
+        point("features", "confirmed", "Page: menu page", "It needs a menu page"),
+        point("budget", "unclear", "Budget around 50k", "Budget is around 50k", "UNQUANTIFIED"),
+      ],
+      [{ name: "draft_question", args: { decision_id: "budget", question: "Could you confirm the exact budget for the website?", point_ids: [] } }],
+      "stop",
+    ]);
+    const r = await runReplyMerge(BAKERY, reply, "website", [{ id: "m1", decisionId: "deadline", status: "missing", claim: "Deadline" }], {
+      client,
+      skeptic: skepticFlagsLaunch,
+      emit: (e) => events.push(e),
+      signal: new AbortController().signal,
+      limits: { maxRounds: 4 },
+    });
+    const pts = [...r.ctx.points.values()];
+    // A quote from the original request is not evidence in a reply merge.
+    expect(pts.some((p) => p.decisionId === "features")).toBe(false);
+    expect(pts.find((p) => p.decisionId === "deadline")).toMatchObject({ source: "reply", quote: "the deadline is 10 January" });
+    expect(pts.find((p) => p.decisionId === "budget")?.status).toBe("unclear");
+    expect(events.some((e) => e.type === "question" && e.question.decisionId === "budget")).toBe(true);
   });
 });
 

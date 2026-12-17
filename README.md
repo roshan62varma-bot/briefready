@@ -97,6 +97,12 @@ The end-to-end suite forces Limited mode, so it never calls the model.
 - Strict Content-Security-Policy, `frame-ancestors 'none'`, HSTS, `nosniff` and a locked-down Permissions-Policy.
 - Nothing is stored on the server. Drafts live in your browser and can be deleted from Saved reviews.
 
+More detail: [privacy, security and accessibility](docs/PRIVACY_SECURITY_ACCESSIBILITY.md) · [limitations and roadmap](docs/LIMITATIONS_ROADMAP.md).
+
+## Evaluation
+
+A 40-request golden set lives in `eval/`. Run `npx tsx eval/run.ts` (Safe Mode, offline) or `npx tsx eval/run.ts --endpoint <live URL>` (live agent). Labelled metrics come only from team-written labels; see [eval/README.md](eval/README.md).
+
 ## Project layout
 
 ```
