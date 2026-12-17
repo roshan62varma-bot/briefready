@@ -139,7 +139,12 @@ async function drive(ctx: RunContext, system: string, userMessage: string, opts:
     else if (opts.signal.aborted) limit = "stopped";
     else {
       limit = "error";
-      const msg = err instanceof LlmError ? err.message : "Agent error";
+      const msg =
+        err instanceof LlmError && err.status === 429
+          ? "The AI's free usage limit is reached for now (Gemini free tier). Try again later"
+          : err instanceof LlmError
+            ? err.message
+            : "Agent error";
       ctx.emit({ type: "note", text: `${msg}. Keeping verified results; Safe Mode fills the rest.` });
     }
   } finally {

@@ -1,0 +1,42 @@
+M03 finished=true rounds=4 6.1s points=20 questions=15
+M04 finished=true rounds=5 6.0s points=22 questions=16
+M05 finished=true rounds=4 5.3s points=19 questions=14
+M06 TypeError
+M07 finished=false rounds=10 12.0s points=20 questions=19
+M08 finished=false rounds=10 12.4s points=22 questions=13
+B01 finished=true rounds=4 7.4s points=17 questions=13
+B02 finished=true rounds=4 6.9s points=20 questions=16
+B03 finished=false rounds=0 2.5s points=17 questions=16
+B04 finished=false rounds=4 7.3s points=18 questions=17
+B05 finished=true rounds=4 6.9s points=17 questions=14
+B06 finished=false rounds=0 2.6s points=17 questions=16
+B07 finished=false rounds=0 2.5s points=17 questions=17
+B08 finished=false rounds=0 2.6s points=17 questions=17
+C01 finished=false rounds=2 6.4s points=17 questions=13
+C02 finished=false rounds=0 2.7s points=17 questions=17
+C03 finished=false rounds=0 2.5s points=17 questions=16
+C04 finished=false rounds=0 2.6s points=17 questions=17
+C05 finished=false rounds=0 2.5s points=17 questions=16
+C06 finished=false rounds=1 3.1s points=18 questions=16
+C07 finished=false rounds=2 6.2s points=17 questions=11
+C08 finished=false rounds=0 2.6s points=17 questions=17
+O01 finished=false rounds=2 9.2s points=13 questions=12
+# Evaluation report (agent)
+
+Requests: 23 · errors: 1
+
+## Without labels
+
+| Metric | Result | Target |
+|---|---|---|
+| Quote fidelity (quotes that are exact spans) | 100.0% (87/87) | 100% |
+| Confirmed items without a verified span | 0 of 49 | 0 |
+| Agent finish rate | 27.3% | ≥95% |
+| Tool rounds per run (median / max) | 2 / 10 | median ≤7, cap 10 |
+| Full run time (median / p90) | 5.3 s / 9.2 s | <45 s |
+| Runs that hit a limit | 16 (rounds: 2, error: 14) | — |
+
+## With labels
+
+No label files yet (eval/labels/<name>.json). Vague-term recall, missing-decision recall and over-flagging are not reported until team members label the set.
+Saved eval\results\agent-2026-12-17T04-37-41.json

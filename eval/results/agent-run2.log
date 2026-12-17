@@ -1,0 +1,58 @@
+W01 finished=true rounds=4 15.2s points=22 questions=16
+W02 finished=true rounds=4 12.1s points=20 questions=15
+W03 finished=true rounds=4 5.7s points=22 questions=16
+W04 finished=true rounds=5 9.4s points=21 questions=16
+W05 finished=true rounds=4 8.4s points=20 questions=13
+W06 finished=true rounds=5 7.7s points=21 questions=17
+W07 finished=true rounds=4 17.7s points=21 questions=18
+W08 finished=true rounds=4 13.1s points=20 questions=15
+M01 finished=true rounds=4 11.9s points=19 questions=14
+M02 finished=true rounds=4 15.9s points=19 questions=15
+M03 TypeError
+M04 TypeError
+M05 TypeError
+M06 TypeError
+M07 TypeError
+M08 TypeError
+B01 TypeError
+B02 TypeError
+B03 TypeError
+B04 TypeError
+B05 TypeError
+B06 TypeError
+B07 TypeError
+B08 TypeError
+C01 TypeError
+C02 TypeError
+C03 TypeError
+C04 TypeError
+C05 TypeError
+C06 TypeError
+C07 TypeError
+C08 TypeError
+O01 TypeError
+O02 finished=true rounds=4 5.9s points=13 questions=11
+O03 finished=true rounds=4 5.5s points=14 questions=9
+O04 finished=true rounds=4 9.9s points=15 questions=13
+O05 finished=true rounds=6 9.3s points=14 questions=12
+O06 finished=true rounds=4 4.7s points=13 questions=11
+O07 finished=true rounds=4 5.4s points=14 questions=13
+O08 finished=true rounds=7 7.5s points=13 questions=11
+# Evaluation report (agent)
+
+Requests: 40 · errors: 23
+
+## Without labels
+
+| Metric | Result | Target |
+|---|---|---|
+| Quote fidelity (quotes that are exact spans) | 100.0% (95/95) | 100% |
+| Confirmed items without a verified span | 0 of 63 | 0 |
+| Agent finish rate | 100.0% | ≥95% |
+| Tool rounds per run (median / max) | 4 / 7 | median ≤7, cap 10 |
+| Full run time (median / p90) | 9.3 s / 15.9 s | <45 s |
+
+## With labels
+
+No label files yet (eval/labels/<name>.json). Vague-term recall, missing-decision recall and over-flagging are not reported until team members label the set.
+Saved eval\results\agent-2026-12-17T04-02-17.json

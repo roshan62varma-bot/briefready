@@ -1,0 +1,59 @@
+W01 finished=true rounds=5 9.4s points=22 questions=16
+W02 finished=true rounds=5 11.8s points=20 questions=14
+W03 finished=true rounds=6 17.5s points=20 questions=16
+W04 finished=true rounds=6 12.0s points=21 questions=19
+W05 finished=true rounds=5 10.1s points=20 questions=15
+W06 finished=false rounds=10 11.6s points=21 questions=18
+W07 finished=false rounds=10 19.5s points=23 questions=18
+W08 finished=true rounds=6 8.8s points=20 questions=15
+M01 finished=true rounds=7 8.4s points=19 questions=14
+M02 finished=true rounds=7 9.7s points=19 questions=18
+M03 finished=true rounds=6 22.5s points=20 questions=15
+M04 finished=true rounds=7 8.0s points=21 questions=17
+M05 finished=true rounds=8 11.1s points=20 questions=14
+M06 finished=true rounds=7 11.2s points=19 questions=16
+M07 finished=true rounds=9 10.5s points=20 questions=19
+M08 finished=true rounds=8 10.5s points=19 questions=13
+B01 finished=true rounds=8 7.5s points=17 questions=13
+B02 finished=false rounds=10 25.0s points=20 questions=16
+B03 finished=true rounds=7 14.8s points=18 questions=16
+B04 finished=true rounds=6 12.1s points=17 questions=14
+B05 finished=true rounds=8 12.2s points=17 questions=13
+B06 finished=true rounds=8 10.5s points=17 questions=15
+B07 finished=true rounds=7 9.2s points=17 questions=13
+B08 finished=true rounds=7 13.5s points=18 questions=16
+C01 finished=true rounds=9 9.9s points=20 questions=15
+C02 finished=true rounds=7 11.3s points=17 questions=14
+C03 finished=true rounds=6 11.3s points=17 questions=15
+C04 finished=true rounds=6 9.0s points=17 questions=13
+C05 finished=true rounds=6 11.2s points=17 questions=12
+C06 finished=false rounds=10 11.5s points=17 questions=14
+C07 finished=true rounds=6 7.2s points=17 questions=10
+C08 finished=true rounds=10 11.0s points=17 questions=17
+O01 finished=true rounds=6 6.2s points=13 questions=12
+O02 finished=true rounds=6 5.6s points=13 questions=11
+O03 finished=true rounds=6 5.6s points=13 questions=11
+O04 finished=true rounds=6 8.6s points=14 questions=12
+O05 finished=true rounds=6 7.6s points=14 questions=13
+O06 finished=true rounds=7 12.4s points=14 questions=12
+O07 finished=true rounds=6 16.8s points=14 questions=13
+O08 finished=true rounds=6 11.2s points=13 questions=11
+# Evaluation report (agent)
+
+Requests: 40 · errors: 0
+
+## Without labels
+
+| Metric | Result | Target |
+|---|---|---|
+| Quote fidelity (quotes that are exact spans) | 100.0% (202/202) | 100% |
+| Confirmed items without a verified span | 0 of 127 | 0 |
+| Agent finish rate | 90.0% | ≥95% |
+| Tool rounds per run (median / max) | 7 / 10 | median ≤7, cap 10 |
+| Full run time (median / p90) | 11.0 s / 16.8 s | <45 s |
+| Runs that hit a limit | 4 (rounds: 4) | — |
+
+## With labels
+
+No label files yet (eval/labels/<name>.json). Vague-term recall, missing-decision recall and over-flagging are not reported until team members label the set.
+Saved eval\results\agent-2026-12-17T00-54-37.json

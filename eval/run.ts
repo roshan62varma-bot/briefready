@@ -4,6 +4,7 @@
  *   npx tsx eval/run.ts --mode rules                       Safe Mode only (offline, no API)
  *   npx tsx eval/run.ts --endpoint https://<app>           live agent through the deployed API (throttled)
  *   npx tsx eval/run.ts --score eval/results/<file>.json   re-score a saved run against the labels
+ *   npx tsx eval/run.ts --merge a.json,b.json              combine runs (later files replace errored entries) and score
  *
  * Metrics that need no human labels (quote fidelity, unverified Confirmed items,
  * finish rate, rounds, speed) are always computed. Metrics that need labels
@@ -116,6 +117,24 @@ async function main() {
   if (scoreFile) {
     const saved = JSON.parse(readFileSync(scoreFile, "utf8")) as { mode: string; outputs: Output[] };
     console.log(score(saved.outputs, saved.mode));
+    return;
+  }
+  const merge = opt("--merge");
+  if (merge) {
+    const byId = new Map<string, Output>();
+    let mode = "agent";
+    for (const f of merge.split(",")) {
+      const saved = JSON.parse(readFileSync(f, "utf8")) as { mode: string; outputs: Output[] };
+      mode = saved.mode;
+      for (const o of saved.outputs) if (!o.error || !byId.has(o.id)) byId.set(o.id, o);
+    }
+    const order = (JSON.parse(readFileSync(join(DIR, "requests.json"), "utf8")) as Req[]).map((r) => r.id);
+    const outputs = order.map((id) => byId.get(id)).filter((o): o is Output => !!o);
+    const file = join(DIR, "results", `${mode}-merged.json`);
+    writeFileSync(file, JSON.stringify({ mode, at: new Date().toISOString(), merged: merge.split(","), outputs }, null, 1));
+    const report = score(outputs, `${mode}, merged from ${merge.split(",").length} files`);
+    writeFileSync(file.replace(/\.json$/, ".md"), report);
+    console.log(report);
     return;
   }
   const endpoint = opt("--endpoint");

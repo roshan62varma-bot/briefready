@@ -1,0 +1,34 @@
+# Evaluation results (17 Dec 2026)
+
+Live agent on the deployed site, Gemini 3.5 Flash-Lite (free tier), 40-request golden set. Raw outputs and reports are in `results/`.
+
+## Run 1: all 40 requests (`agent-2026-12-17T00-54-37`)
+
+| Metric | Result | Target |
+|---|---|---|
+| Quote fidelity (quotes that are exact spans of the request) | **100%** (202/202) | 100% |
+| Confirmed items without a verified span | **0** of 127 | 0 |
+| Agent finish rate | 90% (36/40) | ≥95% |
+| Tool rounds per run, median (max) | 7 (10) | median ≤7, cap 10 |
+| Full run time, median / p90 | 11.0 s / 16.8 s | <45 s |
+
+**Finding:** the 4 unfinished runs hit the 10-round cap. A trace showed the agent drafting only some of the required questions, being sent back by `finish_review`, and losing 2 rounds. **Fix** (commit `5bee792`): the prompt now asks for every open question and `finish_review` in one turn. Unfinished runs still return verified results; Safe Mode fills the gaps.
+
+## Run 2: after the fix (`agent-2026-12-17T04-02-17`)
+
+17 of 40 requests completed. The other 23 failed on the evaluating PC (network dropout, `TypeError` before reaching the server) and say nothing about the agent.
+
+| Metric (17 runs) | Run 1 (same requests) | Run 2 |
+|---|---|---|
+| Agent finish rate | see Run 1 | **100%** (17/17) |
+| Tool rounds per run, median (max) | — | **4 (7)** |
+| Full run time, median / p90 | — | 9.3 s / 15.9 s |
+| Quote fidelity | 100% | 100% (95/95) |
+
+## Retry of the 23 (`agent-2026-12-17T04-37-41`)
+
+This run hit **Google's free-tier daily quota** (`429 RESOURCE_EXHAUSTED`) after about 100 evaluation runs in one day. Affected runs fell back to Safe Mode as designed. Quote fidelity stayed at 100% and no unverified Confirmed items appeared, but these runs don't measure the agent. They're kept as evidence of graceful degradation. The 23 will be re-run after the quota resets.
+
+## Labelled metrics
+
+Vague-term recall, missing-decision recall and over-flagging need the team's labels (`labels/<name>.json`). They are reported only once those exist.
