@@ -91,7 +91,9 @@ function render() {
   $("rid").textContent = k + "  (" + (i + 1) + " of " + IDS.length + ")";
   $("text").textContent = TPL[k].text;
   $("vague").innerHTML = "";
-  s.vague.forEach((v, n) => { const c = document.createElement("span"); c.className = "chip"; c.textContent = v; const x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.title = "Remove"; x.onclick = () => { s.vague.splice(n, 1); s.done = false; save(); render(); }; c.append(x); $("vague").append(c); });
+  const bad = s.vague.filter((v) => cutOff(TPL[k].text, v)).length;
+  s.vague.forEach((v, n) => { const c = document.createElement("span"); c.className = "chip"; c.textContent = v;
+    if (cutOff(TPL[k].text, v)) { c.style.background = "#fde8e8"; c.style.borderColor = "#e9a0a0"; c.title = "Cut off: remove it and select the whole word again"; } const x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.title = "Remove"; x.onclick = () => { s.vague.splice(n, 1); s.done = false; save(); render(); }; c.append(x); $("vague").append(c); });
   if (!s.vague.length) $("vague").innerHTML = '<span class="hint">No vague words added (fine if there are none).</span>';
   $("dec").innerHTML = "";
   for (const d of decs(k)) {
@@ -107,21 +109,41 @@ function render() {
     $("dec").append(tr);
   }
   const left = decs(k).filter((d) => !s.ans[d.id]).length;
-  $("status").innerHTML = s.done ? '<span class="ok">✓ Done</span>' : left ? '<span class="warn">' + left + " decision(s) still to answer</span>" : "Ready to mark done";
-  $("done").disabled = left > 0;
+  $("status").innerHTML = bad ? '<span class="warn">' + bad + " vague word(s) are cut off (red): click × and select the whole word again</span>" : s.done ? '<span class="ok">✓ Done</span>' : left ? '<span class="warn">' + left + " decision(s) still to answer</span>" : "Ready to mark done";
+  $("done").disabled = left > 0 || bad > 0;
   $("prev").disabled = i === 0; $("next").disabled = i === IDS.length - 1;
   const n = IDS.filter((x) => st[x].done).length;
   $("prog").innerHTML = (n === IDS.length ? '<span class="ok">' : "") + n + " / " + IDS.length + " done" + (n === IDS.length ? " — download your file!</span>" : "");
   $("grid").innerHTML = "";
-  IDS.forEach((x, n2) => { const b = document.createElement("button"); b.type = "button"; b.textContent = x; if (st[x].done) b.className = "d"; if (n2 === i) b.classList.add("cur"); b.onclick = () => { i = n2; render(); scrollTo(0, 0); }; $("grid").append(b); });
+  IDS.forEach((x, n2) => { const b = document.createElement("button"); b.type = "button"; b.textContent = x; if (st[x].done) b.className = "d"; if (st[x].vague.some((v) => cutOff(TPL[x].text, v))) { b.className = ""; b.style.background = "#fde8e8"; } if (n2 === i) b.classList.add("cur"); b.onclick = () => { i = n2; render(); scrollTo(0, 0); }; $("grid").append(b); });
 }
 $("who").onchange = (e) => { who = e.target.value; load(); i = Math.max(0, IDS.findIndex((k) => !st[k].done)); render(); };
 $("prev").onclick = () => { i--; render(); scrollTo(0, 0); };
 $("next").onclick = () => { i++; render(); scrollTo(0, 0); };
+const W = /[\p{L}\p{N}'’-]/u;
+// Grow a selection to whole words, then trim spaces and punctuation at both ends.
+function snap(text, a, b) {
+  while (a > 0 && W.test(text[a - 1]) && W.test(text[a])) a--;
+  while (b < text.length && W.test(text[b]) && W.test(text[b - 1])) b++;
+  while (a < b && !W.test(text[a])) a++;
+  while (b > a && !W.test(text[b - 1])) b--;
+  return text.slice(a, b);
+}
+// Drop spaces and punctuation at the ends of a saved word (keeps the words themselves).
+function tidy(v) { let a = 0, b = v.length; while (a < b && !W.test(v[a])) a++; while (b > a && !W.test(v[b - 1])) b--; return v.slice(a, b); }
+// A saved vague word is "cut off" if it starts or ends in the middle of a word.
+function cutOff(text, v) {
+  const a = text.indexOf(v); if (a < 0) return true; const b = a + v.length;
+  return (a > 0 && W.test(text[a - 1]) && W.test(text[a])) || (b < text.length && W.test(text[b]) && W.test(text[b - 1]));
+}
 $("addVague").onclick = () => {
-  const sel = String(getSelection() || "").trim(), k = IDS[i];
+  const k = IDS[i], selObj = getSelection(), box = $("text");
+  if (!selObj.rangeCount || !String(selObj).trim()) return alertMsg("Select a word or phrase in the request first.");
+  const r = selObj.getRangeAt(0);
+  if (!box.contains(r.startContainer) || !box.contains(r.endContainer)) return alertMsg("Select words inside the request text only.");
+  const pre = document.createRange(); pre.selectNodeContents(box); pre.setEnd(r.startContainer, r.startOffset);
+  const a = pre.toString().length, sel = snap(TPL[k].text, a, a + r.toString().length);
   if (!sel) return alertMsg("Select a word or phrase in the request first.");
-  if (!TPL[k].text.includes(sel)) return alertMsg("Select words inside the request text only.");
   if (!st[k].vague.includes(sel)) st[k].vague.push(sel);
   st[k].done = false; getSelection().removeAllRanges(); save(); render();
 };
@@ -144,7 +166,8 @@ $("loadFile").onchange = async (e) => {
   try { const j = JSON.parse(await f.text()); st = blank();
     for (const k of IDS) if (j[k]) { const ans = {}; (j[k].confirmed || []).forEach((d) => (ans[d] = "confirmed")); (j[k].missing || []).forEach((d) => (ans[d] = "missing"));
       if (j[k].done) decs(k).forEach((d) => { if (!ans[d.id]) ans[d.id] = "unclear"; });
-      st[k] = { vague: (j[k].vague || []).slice(), ans, done: !!j[k].done }; }
+      const vg = [...new Set((j[k].vague || []).map(tidy).filter(Boolean))]; st[k] = { vague: vg, ans, done: !!j[k].done && !vg.some((v) => cutOff(TPL[k].text, v)) }; }
+    const fix = IDS.findIndex((k) => !st[k].done); if (fix >= 0) i = fix;
     save(); render(); } catch { alertMsg("That file could not be read."); }
   e.target.value = "";
 };
