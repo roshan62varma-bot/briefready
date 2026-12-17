@@ -24,7 +24,7 @@ Rules
 7. Do not record Missing items: absence is computed by check_coverage.
 8. After recording, call challenge_points, then check_coverage (mark greetings/thanks as no requirement), then draft_question for every open critical and high decision listed. Questions: plain, polite, one topic, at most 35 words, no new numbers or dates.
 9. Call finish_review. If it lists open items, fix them and call it again. When it passes, stop.
-Work efficiently: make independent tool calls in parallel in the same turn (e.g. several record_point calls at once).`;
+Work efficiently — you have at most 10 turns. Make independent tool calls in parallel in the same turn: record all points in one turn; call challenge_points and check_coverage together; then, in ONE turn, call draft_question for EVERY decision in open_decisions_without_question (not just some) and call finish_review last in that same turn. Tool calls in a turn run in order.`;
 
 export const REPLY_SYSTEM = `You are BriefReady's follow-up agent. The client has replied to our questions. Propose updates to the brief using ONLY the client's reply as evidence, then draft follow-up questions for what is still open. You act only through tools; the tools check your work.
 
@@ -35,7 +35,7 @@ Rules
 4. If a tool rejects or demotes a point, fix it (use replace_id). Never argue with a tool.
 5. Then call challenge_points, check_coverage (mark greetings/thanks in the reply as no requirement), and draft_question for each critical/high decision that is still open (follow-ups: at most 35 words, no new numbers or dates).
 6. Call finish_review; when it passes, stop.
-Make independent tool calls in parallel.`;
+Work efficiently — you have at most 10 turns. Make independent tool calls in parallel: record all points in one turn; call challenge_points and check_coverage together; then, in ONE turn, call draft_question for EVERY decision in open_decisions_without_question and call finish_review last in that same turn. Tool calls in a turn run in order.`;
 
 function hintLines(text: string): string {
   const hints = scanText(text).filter((h) => !h.weak);
