@@ -13,17 +13,17 @@ Updated 17 Dec 2026 (Round 3).
 
 ## Known limitations
 
-- **Labelled metrics depend on human labels.** Quote fidelity, unverified-Confirmed count, finish rate, rounds and speed are measured automatically. Vague-term recall, missing-decision recall and over-flagging need the team's labels (`eval/labels/`), and are reported only once those exist. We do not generate labels.
+- **Vague terms are under-detected.** Against the team's labels, the agent finds about half of the vague phrases (51–52%, target 90%) and over-flags 12.5–15.9% (target 10%). Missing-decision recall is 96.7–98.5%. See `eval/RESULTS.md`.
 - **Free-tier limits.** Google's free tier caps requests per minute and per day. Under heavy load, runs can hit a limit and fall back to Safe Mode (verified partial results are kept, and the banner says so).
 - **Free-tier data use.** Google may use free-tier inputs to improve its products (see the [privacy note](PRIVACY_SECURITY_ACCESSIBILITY.md)).
 - **Masking gaps.** Names and street addresses are not detected.
 - **English only.** The lexicon and sentence rules are English. Requests in other languages work poorly.
 - **Run-to-run variation.** The model can phrase claims differently between runs. Statuses are stabilised by the closed catalogue, the gate and the skeptic, but they are not guaranteed identical.
-- **User testing.** Formal sessions with freelancers are still to be run by the team.
+- **User testing.** The planned 8–10 user tests were not carried out in Round 3, so no usability results are claimed.
 - **Not yet audited:** Lighthouse scores and a manual screen-reader pass.
 
 ## Roadmap
 
-1. **Now (Round 3):** finish team labelling of the 40-request golden set and publish evaluation report v2. Run user tests with freelancers.
+1. **First:** run user tests with freelancers, and improve vague-term recall, especially for style words.
 2. **Next:** run the golden set nightly in CI with a small budget. Add name/address masking with an on-device model. Add more catalogue packs (events, video production).
 3. **Later:** a paid-tier option for confidential work (no training on inputs). Multi-language lexicons. Shared reviews for small agencies, still without storing request text on the server.

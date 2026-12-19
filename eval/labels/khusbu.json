@@ -1,0 +1,1807 @@
+{
+  "W01": {
+    "text": "Hi! I run a small bakery in Pune and want a website for it. Something modern and simple. It needs a menu page and a contact form, and online ordering if possible. We'll send you the photos. Can you finish it ASAP? Our launch event is on 15 January. Budget is flexible. Thanks!",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "pages = Pages / sitemap",
+      "hosting = Domain and hosting",
+      "integrations = Integrations (payments, booking, forms)",
+      "cms = Self-editing / CMS",
+      "devices = Device support",
+      "languages = Languages",
+      "seo = SEO and analytics"
+    ],
+    "vague": [
+      "flexible",
+      "ASAP",
+      "modern"
+    ],
+    "missing": [
+      "features",
+      "deadline",
+      "goal",
+      "content",
+      "done",
+      "client",
+      "audience",
+      "support",
+      "handover",
+      "seo"
+    ],
+    "confirmed": [],
+    "done": true
+  },
+  "W02": {
+    "text": "Hello, we are a 12-person accounting firm. We need a 5-page website: Home, Services, About, Team and Contact. The contact page must have a form that emails info@example.com. Please use our existing logo and the colours navy and white. Budget is ₹60,000. We want to go live by 30 March.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "pages = Pages / sitemap",
+      "hosting = Domain and hosting",
+      "integrations = Integrations (payments, booking, forms)",
+      "cms = Self-editing / CMS",
+      "devices = Device support",
+      "languages = Languages",
+      "seo = SEO and analytics"
+    ],
+    "vague": [
+      "emails"
+    ],
+    "missing": [
+      "goal",
+      "approvals",
+      "done",
+      "client",
+      "audience",
+      "support",
+      "hosting",
+      "integrations",
+      "cms",
+      "devices",
+      "languages",
+      "seo"
+    ],
+    "confirmed": [
+      "deliverables",
+      "features",
+      "deadline",
+      "budget",
+      "style",
+      "pages"
+    ],
+    "done": true
+  },
+  "W03": {
+    "text": "Need a landing page for our new app. Should look premium, like Apple. One page, with a signup box for the waitlist. We'll write the copy ourselves. Need it next week if you can.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "pages = Pages / sitemap",
+      "hosting = Domain and hosting",
+      "integrations = Integrations (payments, booking, forms)",
+      "cms = Self-editing / CMS",
+      "devices = Device support",
+      "languages = Languages",
+      "seo = SEO and analytics"
+    ],
+    "vague": [
+      "premium",
+      "like Apple",
+      "next week",
+      "if you can"
+    ],
+    "missing": [
+      "budget",
+      "approvals",
+      "done",
+      "audience",
+      "handover",
+      "support",
+      "hosting",
+      "cms",
+      "devices",
+      "languages",
+      "seo"
+    ],
+    "confirmed": [
+      "deliverables",
+      "features",
+      "goal",
+      "pages"
+    ],
+    "done": true
+  },
+  "W04": {
+    "text": "Hey, my yoga studio needs a site where people can see the class timetable and book a class. Maybe also sell gift cards later. I don't really know about hosting, can you sort that out? I'd like to update the timetable myself every week.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "pages = Pages / sitemap",
+      "hosting = Domain and hosting",
+      "integrations = Integrations (payments, booking, forms)",
+      "cms = Self-editing / CMS",
+      "devices = Device support",
+      "languages = Languages",
+      "seo = SEO and analytics"
+    ],
+    "vague": [
+      "Maybe",
+      "later",
+      "don't really know",
+      "can you sort that out"
+    ],
+    "missing": [
+      "deadline",
+      "content",
+      "budget",
+      "approvals",
+      "done",
+      "style",
+      "handover",
+      "support",
+      "pages",
+      "devices",
+      "languages",
+      "seo"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal",
+      "client",
+      "cms"
+    ],
+    "done": true
+  },
+  "W05": {
+    "text": "We want to redo our school's website. The current one is outdated. Parents should find notices, the fee structure and the admission form easily. It must work well on phones. Our principal has to approve the design before anything goes live. We have around 2 lakhs set aside.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "pages = Pages / sitemap",
+      "hosting = Domain and hosting",
+      "integrations = Integrations (payments, booking, forms)",
+      "cms = Self-editing / CMS",
+      "devices = Device support",
+      "languages = Languages",
+      "seo = SEO and analytics"
+    ],
+    "vague": [
+      "outdated",
+      "easily",
+      "well",
+      "around 2 lakhs"
+    ],
+    "missing": [
+      "deadline",
+      "content",
+      "done",
+      "style",
+      "handover",
+      "support",
+      "pages",
+      "hosting",
+      "cms",
+      "languages",
+      "seo"
+    ],
+    "confirmed": [
+      "deliverables",
+      "features",
+      "client",
+      "audience"
+    ],
+    "done": true
+  },
+  "W06": {
+    "text": "Can you build an online store for handmade candles? About 30 products to start. We need Razorpay payments and shipping only within India. Product photos are ready. Launch before Diwali please.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "pages = Pages / sitemap",
+      "hosting = Domain and hosting",
+      "integrations = Integrations (payments, booking, forms)",
+      "cms = Self-editing / CMS",
+      "devices = Device support",
+      "languages = Languages",
+      "seo = SEO and analytics"
+    ],
+    "vague": [
+      "About 30",
+      "to start",
+      "before Diwali"
+    ],
+    "missing": [
+      "budget",
+      "approvals",
+      "done",
+      "style",
+      "handover",
+      "pages",
+      "hosting",
+      "support",
+      "cms",
+      "devices",
+      "languages",
+      "seo"
+    ],
+    "confirmed": [
+      "goal",
+      "client",
+      "integrations"
+    ],
+    "done": true
+  },
+  "W07": {
+    "text": "I'm a freelance photographer and I need a portfolio site. Clean, minimal, lots of white space. Galleries for weddings, portraits and travel. A blog would be nice. Please keep it fast.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "pages = Pages / sitemap",
+      "hosting = Domain and hosting",
+      "integrations = Integrations (payments, booking, forms)",
+      "cms = Self-editing / CMS",
+      "devices = Device support",
+      "languages = Languages",
+      "seo = SEO and analytics"
+    ],
+    "vague": [
+      "Clean",
+      "minimal",
+      "lots of white space",
+      "would be nice",
+      "fast"
+    ],
+    "missing": [
+      "deadline",
+      "content",
+      "budget",
+      "approvals",
+      "audience",
+      "handover",
+      "support",
+      "hosting",
+      "integrations",
+      "cms",
+      "devices",
+      "languages",
+      "seo"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal",
+      "client"
+    ],
+    "done": true
+  },
+  "W08": {
+    "text": "Our restaurant needs a website in English and Tamil. It should show the menu, our two branch addresses with maps, and opening hours. My nephew will maintain it after you hand it over. Deadline is end of next month and the budget is ₹40,000 max.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "pages = Pages / sitemap",
+      "hosting = Domain and hosting",
+      "integrations = Integrations (payments, booking, forms)",
+      "cms = Self-editing / CMS",
+      "devices = Device support",
+      "languages = Languages",
+      "seo = SEO and analytics"
+    ],
+    "vague": [
+      "end of next month"
+    ],
+    "missing": [
+      "content",
+      "approvals",
+      "done",
+      "audience",
+      "style",
+      "pages",
+      "hosting",
+      "devices",
+      "seo"
+    ],
+    "confirmed": [
+      "deliverables",
+      "features",
+      "goal",
+      "budget",
+      "client",
+      "languages"
+    ],
+    "done": true
+  },
+  "M01": {
+    "text": "We need a mobile app for our gym members to book slots and track attendance. Both Android and iPhone. It should send a reminder before each booked slot. Members will log in with their phone number. We want a first version in 3 months.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "platforms = Platforms (iOS, Android, both)",
+      "accounts = User accounts and login",
+      "backend = Backend and data",
+      "store = Store publishing",
+      "offline = Offline use",
+      "notifications = Notifications"
+    ],
+    "vague": [
+      "first version",
+      "3 months",
+      "before each booked slot"
+    ],
+    "missing": [
+      "content",
+      "budget",
+      "approvals",
+      "done",
+      "style",
+      "handover",
+      "support",
+      "store",
+      "backend",
+      "offline"
+    ],
+    "confirmed": [
+      "deliverables",
+      "features",
+      "goal",
+      "client",
+      "audience",
+      "platforms",
+      "accounts"
+    ],
+    "done": true
+  },
+  "M02": {
+    "text": "Looking for someone to build an app like Uber but for tractor rentals in rural areas. Farmers should see nearby tractors and book them. It has to work with poor internet. Budget around 5 lakhs.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "platforms = Platforms (iOS, Android, both)",
+      "accounts = User accounts and login",
+      "backend = Backend and data",
+      "store = Store publishing",
+      "offline = Offline use",
+      "notifications = Notifications"
+    ],
+    "vague": [
+      "like Uber",
+      "rural areas",
+      "nearby",
+      "poor internet",
+      "around 5 lakhs"
+    ],
+    "missing": [
+      "deadline",
+      "content",
+      "approvals",
+      "done",
+      "client",
+      "handover",
+      "support",
+      "platforms",
+      "backend",
+      "accounts",
+      "store",
+      "notifications"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal"
+    ],
+    "done": true
+  },
+  "M03": {
+    "text": "Hi, I want a simple Android app for my tuition centre. Students see their homework and test marks, parents get a notification when marks are posted. Teachers upload marks from a web page. Keep it simple and cheap.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "platforms = Platforms (iOS, Android, both)",
+      "accounts = User accounts and login",
+      "backend = Backend and data",
+      "store = Store publishing",
+      "offline = Offline use",
+      "notifications = Notifications"
+    ],
+    "vague": [
+      "simple",
+      "cheap"
+    ],
+    "missing": [
+      "deadline",
+      "approvals",
+      "done",
+      "handover",
+      "support",
+      "accounts",
+      "offline",
+      "store",
+      "backend"
+    ],
+    "confirmed": [
+      "deliverables",
+      "features",
+      "goal",
+      "client",
+      "audience",
+      "platforms"
+    ],
+    "done": true
+  },
+  "M04": {
+    "text": "Our clinic wants an appointment app. Patients pick a doctor and a time. Payment at the clinic only, no online payment. It must be secure because it has patient data. We would like it to be user friendly and fast.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "platforms = Platforms (iOS, Android, both)",
+      "accounts = User accounts and login",
+      "backend = Backend and data",
+      "store = Store publishing",
+      "offline = Offline use",
+      "notifications = Notifications"
+    ],
+    "vague": [
+      "user friendly",
+      "fast",
+      "secure"
+    ],
+    "missing": [
+      "deadline",
+      "content",
+      "budget",
+      "approvals",
+      "handover",
+      "style",
+      "support",
+      "platforms",
+      "accounts",
+      "offline",
+      "store",
+      "notifications"
+    ],
+    "confirmed": [
+      "features",
+      "deliverables",
+      "goal",
+      "client",
+      "audience"
+    ],
+    "done": true
+  },
+  "M05": {
+    "text": "Need an iOS app that converts recipes between metric and US units. One screen to paste a recipe, one screen showing the converted version. No login. Dark mode required. Publish on the App Store under our company account.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "platforms = Platforms (iOS, Android, both)",
+      "accounts = User accounts and login",
+      "backend = Backend and data",
+      "store = Store publishing",
+      "offline = Offline use",
+      "notifications = Notifications"
+    ],
+    "vague": [],
+    "missing": [
+      "deadline",
+      "content",
+      "approvals",
+      "budget",
+      "done",
+      "audience",
+      "support",
+      "backend",
+      "offline",
+      "notifications"
+    ],
+    "confirmed": [
+      "deliverables",
+      "features",
+      "goal",
+      "platforms",
+      "accounts",
+      "store"
+    ],
+    "done": true
+  },
+  "M06": {
+    "text": "We have a website for our grocery delivery and now want an app too. Same features as the site basically. Should be ready for the festive season. Our backend team will give you the APIs.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "platforms = Platforms (iOS, Android, both)",
+      "accounts = User accounts and login",
+      "backend = Backend and data",
+      "store = Store publishing",
+      "offline = Offline use",
+      "notifications = Notifications"
+    ],
+    "vague": [
+      "basically",
+      "Should be",
+      "the festive season"
+    ],
+    "missing": [
+      "content",
+      "budget",
+      "approvals",
+      "done",
+      "audience",
+      "style",
+      "handover",
+      "support",
+      "platforms",
+      "accounts",
+      "offline",
+      "notifications",
+      "store"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal",
+      "client"
+    ],
+    "done": true
+  },
+  "M07": {
+    "text": "Build me a habit tracker app with streaks and a widget. It should sync across devices. I want it to look really modern. Maybe add a premium subscription later if it takes off.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "platforms = Platforms (iOS, Android, both)",
+      "accounts = User accounts and login",
+      "backend = Backend and data",
+      "store = Store publishing",
+      "offline = Offline use",
+      "notifications = Notifications"
+    ],
+    "vague": [
+      "should",
+      "really modern",
+      "Maybe",
+      "later",
+      "if it takes off"
+    ],
+    "missing": [
+      "deadline",
+      "content",
+      "budget",
+      "approvals",
+      "done",
+      "client",
+      "audience",
+      "handover",
+      "support",
+      "platforms",
+      "store",
+      "offline",
+      "notifications"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal"
+    ],
+    "done": true
+  },
+  "M08": {
+    "text": "Our NGO needs an Android app for field volunteers to record household surveys offline and upload them when they have signal. About 15 questions per survey. 200 volunteers will use it. Data must stay in India. Launch by 1 June.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "platforms = Platforms (iOS, Android, both)",
+      "accounts = User accounts and login",
+      "backend = Backend and data",
+      "store = Store publishing",
+      "offline = Offline use",
+      "notifications = Notifications"
+    ],
+    "vague": [
+      "About 15",
+      "when they have signal"
+    ],
+    "missing": [
+      "content",
+      "budget",
+      "approvals",
+      "done",
+      "style",
+      "handover",
+      "support",
+      "accounts",
+      "store",
+      "notifications"
+    ],
+    "confirmed": [
+      "goal",
+      "deadline",
+      "features",
+      "deliverables",
+      "audience",
+      "platforms",
+      "offline"
+    ],
+    "done": true
+  },
+  "B01": {
+    "text": "We are opening a café called Bean There in Bengaluru. Need a logo, colours and a menu card design. Vibe should be cozy and warm. Show us 3 logo concepts first. Opening is on 1 February.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "formats = Deliverable formats and sizes",
+      "concepts = Number of concepts and revision rounds",
+      "rights = Usage rights",
+      "usage = Where it will be used"
+    ],
+    "vague": [
+      "should be",
+      "cozy and warm",
+      "first"
+    ],
+    "missing": [
+      "features",
+      "content",
+      "budget",
+      "done",
+      "audience",
+      "handover",
+      "formats",
+      "support",
+      "rights"
+    ],
+    "confirmed": [
+      "deliverables",
+      "deadline",
+      "goal",
+      "client"
+    ],
+    "done": true
+  },
+  "B02": {
+    "text": "Need a rebrand for our 20-year-old hardware company. Something fresh but still trustworthy. Deliverables: logo, business cards, letterhead and a simple brand guide. We must own full rights to everything.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "formats = Deliverable formats and sizes",
+      "concepts = Number of concepts and revision rounds",
+      "rights = Usage rights",
+      "usage = Where it will be used"
+    ],
+    "vague": [
+      "fresh",
+      "trustworthy",
+      "simple"
+    ],
+    "missing": [
+      "features",
+      "deadline",
+      "content",
+      "budget",
+      "approvals",
+      "done",
+      "audience",
+      "support",
+      "formats",
+      "concepts"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal",
+      "client",
+      "rights"
+    ],
+    "done": true
+  },
+  "B03": {
+    "text": "Can you make a logo for my YouTube channel about cooking? Quick and cheap please. Maybe a banner too.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "formats = Deliverable formats and sizes",
+      "concepts = Number of concepts and revision rounds",
+      "rights = Usage rights",
+      "usage = Where it will be used"
+    ],
+    "vague": [
+      "Quick",
+      "cheap",
+      "Maybe"
+    ],
+    "missing": [
+      "features",
+      "content",
+      "approvals",
+      "done",
+      "audience",
+      "style",
+      "handover",
+      "support",
+      "formats",
+      "concepts",
+      "rights"
+    ],
+    "confirmed": [
+      "goal",
+      "usage"
+    ],
+    "done": true
+  },
+  "B04": {
+    "text": "Startup in fintech, need complete brand identity. Logo, typography, colour palette, icon set, and pitch deck template. Investors meeting is in 3 weeks so we need the logo and deck template before that. Budget ₹1.5 lakh.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "formats = Deliverable formats and sizes",
+      "concepts = Number of concepts and revision rounds",
+      "rights = Usage rights",
+      "usage = Where it will be used"
+    ],
+    "vague": [
+      "complete brand identity",
+      "in 3 weeks",
+      "before that"
+    ],
+    "missing": [
+      "features",
+      "content",
+      "approvals",
+      "done",
+      "style",
+      "handover",
+      "support",
+      "formats",
+      "concepts",
+      "rights"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal",
+      "budget"
+    ],
+    "done": true
+  },
+  "B05": {
+    "text": "I'd like packaging design for our organic honey jars. Three sizes: 250 g, 500 g and 1 kg. Label must include FSSAI number and nutrition table, which we will provide. Earthy look. Printing is by our vendor.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "formats = Deliverable formats and sizes",
+      "concepts = Number of concepts and revision rounds",
+      "rights = Usage rights",
+      "usage = Where it will be used"
+    ],
+    "vague": [
+      "Earthy look"
+    ],
+    "missing": [
+      "deadline",
+      "budget",
+      "approvals",
+      "done",
+      "audience",
+      "support",
+      "concepts",
+      "rights"
+    ],
+    "confirmed": [
+      "deliverables",
+      "features",
+      "goal",
+      "content",
+      "usage"
+    ],
+    "done": true
+  },
+  "B06": {
+    "text": "Our band needs a logo and an album cover. Dark, edgy style. The album drops sometime in spring. We'll pay once we see something we like.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "formats = Deliverable formats and sizes",
+      "concepts = Number of concepts and revision rounds",
+      "rights = Usage rights",
+      "usage = Where it will be used"
+    ],
+    "vague": [
+      "Dark, edgy",
+      "sometime in spring",
+      "once we see something we like"
+    ],
+    "missing": [
+      "features",
+      "content",
+      "audience",
+      "handover",
+      "support",
+      "formats",
+      "concepts",
+      "rights"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal"
+    ],
+    "done": true
+  },
+  "B07": {
+    "text": "Please design a mascot for our kids' learning app. Friendly animal, works in small sizes. We need it in 5 poses. Final files in SVG and PNG.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "formats = Deliverable formats and sizes",
+      "concepts = Number of concepts and revision rounds",
+      "rights = Usage rights",
+      "usage = Where it will be used"
+    ],
+    "vague": [
+      "Friendly animal",
+      "small sizes"
+    ],
+    "missing": [
+      "features",
+      "deadline",
+      "content",
+      "budget",
+      "approvals",
+      "done",
+      "handover",
+      "support",
+      "rights",
+      "concepts"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal",
+      "audience",
+      "usage"
+    ],
+    "done": true
+  },
+  "B08": {
+    "text": "We need a brand refresh before our 10th anniversary in August. Keep the current logo mostly as it is, just modernise it. Also new social media templates. Marketing head Meera will give feedback.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "formats = Deliverable formats and sizes",
+      "concepts = Number of concepts and revision rounds",
+      "rights = Usage rights",
+      "usage = Where it will be used"
+    ],
+    "vague": [
+      "before our 10th anniversary in August",
+      "mostly as it is",
+      "modernise",
+      "new social media templates"
+    ],
+    "missing": [
+      "features",
+      "content",
+      "budget",
+      "done",
+      "audience",
+      "handover",
+      "support",
+      "formats",
+      "concepts",
+      "rights"
+    ],
+    "confirmed": [
+      "goal"
+    ],
+    "done": true
+  },
+  "C01": {
+    "text": "We need 8 blog posts a month for our SaaS company about remote team productivity. Each around 1,200 words, SEO optimised. Tone friendly but professional. Our content lead reviews everything before publishing.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "quantity = Quantity and length",
+      "channels = Channels",
+      "tone = Tone of voice",
+      "keywords = Keywords and research sources"
+    ],
+    "vague": [
+      "around 1,200 words",
+      "SEO optimised",
+      "friendly but professional"
+    ],
+    "missing": [
+      "deadline",
+      "content",
+      "budget",
+      "done",
+      "style",
+      "handover",
+      "support",
+      "keywords"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal"
+    ],
+    "done": true
+  },
+  "C02": {
+    "text": "Can you handle our Instagram? Posts and reels for our boutique. A few posts a week. We want more followers quickly.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "quantity = Quantity and length",
+      "channels = Channels",
+      "tone = Tone of voice",
+      "keywords = Keywords and research sources"
+    ],
+    "vague": [
+      "handle",
+      "A few",
+      "more followers",
+      "quickly"
+    ],
+    "missing": [
+      "features",
+      "deadline",
+      "content",
+      "budget",
+      "approvals",
+      "done",
+      "audience",
+      "style",
+      "handover",
+      "support",
+      "tone",
+      "keywords"
+    ],
+    "confirmed": [
+      "channels"
+    ],
+    "done": true
+  },
+  "C03": {
+    "text": "Write the website copy for our dental clinic: Home, Services, About Dr. Rao, and FAQ pages. Should sound caring and simple. Needed by Friday.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "quantity = Quantity and length",
+      "channels = Channels",
+      "tone = Tone of voice",
+      "keywords = Keywords and research sources"
+    ],
+    "vague": [
+      "Should",
+      "caring and simple",
+      "Friday"
+    ],
+    "missing": [
+      "features",
+      "budget",
+      "content",
+      "approvals",
+      "done",
+      "audience",
+      "style",
+      "handover",
+      "support",
+      "keywords"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal",
+      "channels"
+    ],
+    "done": true
+  },
+  "C04": {
+    "text": "We want a 2-minute explainer video script for our logistics software. Target audience is warehouse managers. Include a call to action to book a demo. We'll handle the animation ourselves.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "quantity = Quantity and length",
+      "channels = Channels",
+      "tone = Tone of voice",
+      "keywords = Keywords and research sources"
+    ],
+    "vague": [],
+    "missing": [
+      "deadline",
+      "budget",
+      "approvals",
+      "done",
+      "style",
+      "handover",
+      "support",
+      "channels",
+      "tone",
+      "keywords"
+    ],
+    "confirmed": [
+      "deliverables",
+      "features",
+      "goal",
+      "audience"
+    ],
+    "done": true
+  },
+  "C05": {
+    "text": "Need product descriptions for 150 sarees on our online store. 80–100 words each, mentioning fabric, weave and occasion. We'll share a spreadsheet with details. Monthly payment is fine.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "quantity = Quantity and length",
+      "channels = Channels",
+      "tone = Tone of voice",
+      "keywords = Keywords and research sources"
+    ],
+    "vague": [
+      "Monthly payment is fine"
+    ],
+    "missing": [
+      "deadline",
+      "approvals",
+      "done",
+      "audience",
+      "style",
+      "handover",
+      "support",
+      "tone",
+      "keywords"
+    ],
+    "confirmed": [
+      "features",
+      "deliverables",
+      "goal",
+      "content",
+      "quantity",
+      "channels"
+    ],
+    "done": true
+  },
+  "C06": {
+    "text": "Our newsletter goes out every Tuesday. We want someone to write it. Topics are around personal finance for young people. It should be engaging. Start as soon as possible.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "quantity = Quantity and length",
+      "channels = Channels",
+      "tone = Tone of voice",
+      "keywords = Keywords and research sources"
+    ],
+    "vague": [
+      "around",
+      "should be",
+      "engaging",
+      "as soon as possible"
+    ],
+    "missing": [
+      "features",
+      "content",
+      "budget",
+      "approvals",
+      "done",
+      "client",
+      "handover",
+      "style",
+      "support",
+      "keywords"
+    ],
+    "confirmed": [
+      "goal"
+    ],
+    "done": true
+  },
+  "C07": {
+    "text": "We need a LinkedIn content plan for our CEO for the next quarter. 3 posts per week, thought-leadership style about AI in healthcare. CEO must approve every post. Budget is ₹25,000 per month.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "quantity = Quantity and length",
+      "channels = Channels",
+      "tone = Tone of voice",
+      "keywords = Keywords and research sources"
+    ],
+    "vague": [
+      "for the next quarter",
+      "thought-leadership style"
+    ],
+    "missing": [
+      "features",
+      "content",
+      "done",
+      "audience",
+      "handover",
+      "support",
+      "keywords"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal",
+      "budget",
+      "channels"
+    ],
+    "done": true
+  },
+  "C08": {
+    "text": "Please translate and adapt our English product brochure into Hindi and Marathi. 12 pages. Keep the meaning accurate, it is for a medical device. Print-ready PDFs if possible.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery",
+      "quantity = Quantity and length",
+      "channels = Channels",
+      "tone = Tone of voice",
+      "keywords = Keywords and research sources"
+    ],
+    "vague": [
+      "if possible"
+    ],
+    "missing": [
+      "deadline",
+      "budget",
+      "approvals",
+      "done",
+      "style",
+      "handover",
+      "support",
+      "tone",
+      "keywords"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal",
+      "quantity"
+    ],
+    "done": true
+  },
+  "O01": {
+    "text": "Need help setting up Google Analytics and a monthly report for our website traffic. Nothing fancy. Should be done soon.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery"
+    ],
+    "vague": [
+      "Nothing fancy",
+      "Should be",
+      "soon"
+    ],
+    "missing": [
+      "content",
+      "budget",
+      "approvals",
+      "done",
+      "client",
+      "audience",
+      "style",
+      "handover",
+      "support"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal"
+    ],
+    "done": true
+  },
+  "O02": {
+    "text": "Can you build a Google Sheets dashboard that shows our daily sales from three shops? Shop managers type in numbers each evening. I want charts by week and month. Make it easy to use.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery"
+    ],
+    "vague": [
+      "each evening",
+      "easy to use"
+    ],
+    "missing": [
+      "deadline",
+      "budget",
+      "approvals",
+      "done",
+      "style",
+      "handover",
+      "support"
+    ],
+    "confirmed": [
+      "deliverables",
+      "features",
+      "goal",
+      "content"
+    ],
+    "done": true
+  },
+  "O03": {
+    "text": "We want a chatbot on WhatsApp that answers common questions about our coaching classes, like fees and batch timings. It should hand over to a human when it can't answer. We already have a WhatsApp Business account.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery"
+    ],
+    "vague": [
+      "common questions",
+      "like",
+      "should",
+      "when it can't answer"
+    ],
+    "missing": [
+      "deadline",
+      "content",
+      "budget",
+      "approvals",
+      "done",
+      "style",
+      "support"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal"
+    ],
+    "done": true
+  },
+  "O04": {
+    "text": "Our office needs an automation so that invoices emailed to accounts@example.com get saved to Google Drive and logged in a sheet. About 200 invoices a month. Should be reliable.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery"
+    ],
+    "vague": [
+      "About 200 invoices a month",
+      "Should be",
+      "reliable"
+    ],
+    "missing": [
+      "deadline",
+      "content",
+      "done",
+      "budget",
+      "approvals",
+      "style",
+      "support",
+      "handover"
+    ],
+    "confirmed": [
+      "deliverables",
+      "features",
+      "goal"
+    ],
+    "done": true
+  },
+  "O05": {
+    "text": "I need someone to migrate our blog from Blogger to WordPress. Around 300 posts with images. Keep the URLs the same if possible so we don't lose search rankings. Done by the 20th.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery"
+    ],
+    "vague": [
+      "Around 300 posts",
+      "if possible",
+      "the 20th"
+    ],
+    "missing": [
+      "budget",
+      "approvals",
+      "audience",
+      "client",
+      "style",
+      "handover",
+      "support"
+    ],
+    "confirmed": [
+      "goal"
+    ],
+    "done": true
+  },
+  "O06": {
+    "text": "Make a pitch deck for our startup, about 12 slides. We have the numbers and the story in a doc. Design should be bold and clean. Demo day is on 9 March.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery"
+    ],
+    "vague": [
+      "about 12 slides",
+      "should be",
+      "bold and clean"
+    ],
+    "missing": [
+      "features",
+      "budget",
+      "approvals",
+      "done",
+      "handover",
+      "support"
+    ],
+    "confirmed": [
+      "goal",
+      "deadline",
+      "content"
+    ],
+    "done": true
+  },
+  "O07": {
+    "text": "We need a simple internal tool where employees submit leave requests and managers approve them. Around 50 employees. Should integrate with our existing Google Workspace logins if that's possible.",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery"
+    ],
+    "vague": [
+      "simple",
+      "Around 50 employees",
+      "Should",
+      "if that's possible"
+    ],
+    "missing": [
+      "deadline",
+      "content",
+      "budget",
+      "approvals",
+      "done",
+      "style",
+      "handover",
+      "support"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal"
+    ],
+    "done": true
+  },
+  "O08": {
+    "text": "Hi, could you fix our slow WordPress site? It takes ages to load. Also the contact form stopped sending emails last week. Please call me at +91 90000 00000 to discuss. Urgent!",
+    "decision_ids": [
+      "deliverables = Deliverables and quantity",
+      "features = Key features",
+      "deadline = Deadline",
+      "goal = Goal / purpose",
+      "content = Content responsibility (text, images)",
+      "budget = Budget",
+      "approvals = Decision-maker and review rounds",
+      "done = Definition of done",
+      "client = Client and business context",
+      "audience = Audience",
+      "style = Style references",
+      "handover = Handover and ownership of files and accounts",
+      "support = Support after delivery"
+    ],
+    "vague": [
+      "slow",
+      "takes ages to load",
+      "Urgent"
+    ],
+    "missing": [
+      "content",
+      "budget",
+      "approvals",
+      "done",
+      "client",
+      "audience",
+      "style",
+      "handover",
+      "support"
+    ],
+    "confirmed": [
+      "deliverables",
+      "goal"
+    ],
+    "done": true
+  }
+}

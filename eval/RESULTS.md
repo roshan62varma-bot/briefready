@@ -29,6 +29,15 @@ Live agent on the deployed site, Gemini 3.5 Flash-Lite (free tier), 40-request g
 
 This run hit **Google's free-tier daily quota** (`429 RESOURCE_EXHAUSTED`) after about 100 evaluation runs in one day. Affected runs fell back to Safe Mode as designed. Quote fidelity stayed at 100% and no unverified Confirmed items appeared, but these runs don't measure the agent. They're kept as evidence of graceful degradation. The 23 will be re-run after the quota resets.
 
-## Labelled metrics
+## Labelled metrics (Run 1, all 40 requests)
 
-Vague-term recall, missing-decision recall and over-flagging need the team's labels (`labels/<name>.json`). They are reported only once those exist.
+| Labeller | Vague-term recall (target ≥90%) | Missing-decision recall (≥85%) | Over-flagging (≤10%) |
+|---|---|---|---|
+| Roshan | 52.3% (missed) | 98.5% (met) | 15.9% (missed) |
+| Khusbu | 51.3% (missed) | 96.7% (met) | 12.5% (missed) |
+
+The labellers agree on 543 of 688 decision labels (79%).
+
+A vague term counts as found only if an Unclear item quotes the whole labelled phrase. Many misses are inside quotes the agent marked Confirmed (e.g. "cozy and warm"); in others the agent quoted only part of the phrase.
+
+Label history: Roshan's first file had vague phrases cut off mid-word by the labelling page. The page was fixed and Roshan re-selected them; the decision answers did not change. The `done` flag was then set on 24 re-edited requests that had not been re-marked.
