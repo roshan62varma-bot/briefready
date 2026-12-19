@@ -6,7 +6,7 @@ Paste one project request from chat or email. An AI agent separates what the cli
 
 Built by team **AIBeast** for the TryHackingMe Hackathon (theme: Agentic AI).
 
-- **Live app:** _added after deployment_
+- **Live app:** https://briefready-six-rust.vercel.app
 - **No sign-in needed.** Reviews are stored in your browser only.
 
 ## What it does
@@ -76,7 +76,6 @@ Without a key the app runs in Limited mode (rule engine only).
 |---|---|---|
 | `GEMINI_API_KEY` | Enables the AI agent | none (Limited mode) |
 | `GEMINI_MODEL` / `GEMINI_SKEPTIC_MODEL` | Override the agent / skeptic model | `gemini-3.5-flash-lite` for both |
-| `AGENT_EFFORT` | `low`, `medium` or `high` | `medium` |
 | `RATE_LIMIT_RUNS` | Runs per client per 10 minutes | `12` |
 | `RATE_LIMIT_GLOBAL_RUNS` | Runs per server instance per 10 minutes | `300` |
 
