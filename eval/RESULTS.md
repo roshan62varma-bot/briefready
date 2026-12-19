@@ -17,6 +17,8 @@ The 17 valid runs from Run 2 (17 Dec) plus the 23 re-run on 19 Dec (`agent-2026-
 | Vague-term recall | 61.5% (Roshan), 58.4% (Khusbu) | ≥90% (**missed**) |
 | Over-flagging | 14.1% (Roshan), 11.5% (Khusbu) | ≤10% (**missed**) |
 
+**Change after this run:** After that run, a live check showed the skeptic had let an event date ("launch event is on 15 January") through as a Confirmed deadline. We now block this in code and added tests. The scores above were measured before this change; it was re-checked on the live site, but the 40 requests were not re-run.
+
 ## Run 1: all 40 requests (`agent-2026-12-17T00-54-37`)
 
 | Metric | Result | Target |

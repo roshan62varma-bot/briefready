@@ -19,6 +19,7 @@ Updated 17 Dec 2026 (Round 3).
 - **Masking gaps.** Names and street addresses are not detected.
 - **English only.** The lexicon and sentence rules are English. Requests in other languages work poorly.
 - **Run-to-run variation.** The model can phrase claims differently between runs. Statuses are stabilised by the closed catalogue, the gate and the skeptic, but they are not guaranteed identical.
+- **Simultaneous use.** The free Gemini tier has per-minute and daily limits. In a live check, 4 of 5 reviews started at the same moment stopped early; verified results were kept and Safe Mode filled the gaps.
 - **User testing.** The planned 8–10 user tests were not carried out in Round 3, so no usability results are claimed.
 - **Not yet audited:** Lighthouse scores and a manual screen-reader pass.
 
