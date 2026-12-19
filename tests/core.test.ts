@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { segmentSentences, isTrivialSentence } from "@/core/text/segment";
 import { maskText, maskedRangeToOriginal, containsMaskToken } from "@/core/privacy/mask";
 import { findQuote } from "@/core/verifier/quote";
-import { runGate, extractFacts } from "@/core/verifier/gate";
+import { isEventDateOnly, runGate, extractFacts } from "@/core/verifier/gate";
 import { scanText } from "@/core/rules/scan";
 import { detectProjectType, decisionsFor } from "@/core/catalogue/catalogue";
 import { checkQuestion, rankQuestions } from "@/core/questions";
@@ -138,6 +138,15 @@ describe("Questions", () => {
 describe("Safe Mode end to end on the bakery request", () => {
   const r = safeModeReview(BAKERY, "website");
   const by = (s: string) => r.points.filter((p) => p.status === s);
+  it("tells an event date from a delivery deadline", () => {
+    expect(isEventDateOnly("Our launch event is on 15 January")).toBe(true);
+    expect(isEventDateOnly("15 January", "Our launch event is on 15 January.")).toBe(true);
+    expect(isEventDateOnly("Launch by 1 June")).toBe(false);
+    expect(isEventDateOnly("We need it ready before the event on 15 January")).toBe(false);
+    expect(isEventDateOnly("Please have the site live by 10 January")).toBe(false);
+    expect(isEventDateOnly("Deadline is 20 March")).toBe(false);
+  });
+
   it("never confirms the launch event as a deadline", () => {
     expect(by("confirmed").some((p) => /deadline/i.test(p.claim))).toBe(false);
     expect(by("unclear").some((p) => p.decisionId === "deadline" && p.reason === "IMPLIED")).toBe(true);

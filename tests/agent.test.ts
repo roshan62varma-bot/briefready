@@ -63,19 +63,33 @@ describe("agent loop (scripted model)", () => {
     for (const p of r.ctx.points.values()) for (const s of p.spans) expect(BAKERY.slice(s.start, s.end)).toBe(p.quote!.slice(0, s.end - s.start));
   });
 
-  it("the skeptic demotes 'launch event' as a deadline and it cannot be re-confirmed", async () => {
+  it("an event date is never a Confirmed deadline, even if the skeptic misses it", async () => {
+    const lenient: Skeptic = async (items) => items.map((i) => ({ id: i.id, verdict: "stated" as const, reason: "test" }));
+    for (const quote of ["Our launch event is on 15 January", "15 January"]) {
+      const r = await run(
+        scripted([[{ name: "load_catalogue", args: { project_type: "website" } }], [point("deadline", "confirmed", "Launch event: 15 January", quote)], [{ name: "challenge_points" }], "stop"]),
+        lenient,
+        { maxRounds: 4 },
+      );
+      const deadlines = [...r.ctx.points.values()].filter((x) => x.decisionId === "deadline");
+      expect(deadlines.some((p) => p.quote === quote && p.status === "unclear" && p.reason === "IMPLIED")).toBe(true);
+      expect(deadlines.every((p) => p.status !== "confirmed")).toBe(true);
+    }
+  });
+
+  it("a point the skeptic finds inferred is demoted and cannot be re-confirmed", async () => {
     const r = await run(
       scripted([
         [{ name: "load_catalogue", args: { project_type: "website" } }],
-        [point("deadline", "confirmed", "Launch event: 15 January", "Our launch event is on 15 January")],
+        [point("goal", "confirmed", "Goal: the launch event", "Our launch event is on 15 January")],
         [{ name: "challenge_points" }],
-        [point("deadline", "confirmed", "Launch event: 15 January", "Our launch event is on 15 January")],
+        [point("goal", "confirmed", "Goal: the launch event", "Our launch event is on 15 January")],
         "stop",
       ]),
       undefined,
       { maxRounds: 5 },
     );
-    const p = [...r.ctx.points.values()].find((x) => x.decisionId === "deadline")!;
+    const p = [...r.ctx.points.values()].find((x) => x.decisionId === "goal")!;
     expect(p.status).toBe("unclear");
     expect(p.reason).toBe("IMPLIED");
     const last = r.events.filter((e) => e.type === "tool_result" && e.name === "record_point").at(-1) as { verdict: string };

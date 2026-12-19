@@ -64,6 +64,19 @@ export function unmatchedFacts(claim: string, quote: string): string[] {
   return extractFacts(claim).filter((f) => !inQuote.has(f));
 }
 
+const EVENT_RE = /\b(events?|party|parties|wedding|exhibition|expo|conference|festival|ceremony|inauguration|anniversary|trade show|fair)\b/i;
+const DELIVERY_RE = /\b(deadline|due|deliver(?:y|ed)?|ready|finish(?:ed)?|complet(?:e|ed|ion)|done|live|need(?:ed|s)?|before|by|until|no later than)\b/i;
+
+/**
+ * An event date is not a delivery deadline. True when a would-be deadline only
+ * gives the date of an event. If the quote is a bare date, the sentence around
+ * it decides.
+ */
+export function isEventDateOnly(quote: string, sentence = ""): boolean {
+  if (DELIVERY_RE.test(quote)) return false;
+  return EVENT_RE.test(quote) || (EVENT_RE.test(sentence) && !DELIVERY_RE.test(sentence));
+}
+
 export function runGate(input: {
   status: Exclude<Status, "missing">;
   claim: string;

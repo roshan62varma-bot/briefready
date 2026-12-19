@@ -9,7 +9,7 @@ import { z } from "zod";
 import { decisionsFor, getDecision } from "../catalogue/catalogue";
 import { buildMissingPoints, computeCoverage } from "../coverage";
 import { checkQuestion, openDecisionIds } from "../questions";
-import { runGate } from "../verifier/gate";
+import { isEventDateOnly, runGate } from "../verifier/gate";
 import { findQuote } from "../verifier/quote";
 import { sentencesOverlapping } from "../text/segment";
 import { PROJECT_TYPES, REASON_CODES, type Point } from "../schemas";
@@ -150,6 +150,14 @@ export function createTools(ctx: RunContext, skeptic: Skeptic, signal: AbortSign
       }
       ctx.stats.quotesVerified += spans.length;
       if (ctx.pendingFix.delete(input.decision_id)) ctx.stats.quotesFixed++;
+      // An event date is not a deadline: enforced here so it never depends on the skeptic.
+      const sentence = sentencesOverlapping(ctx.sentences, spans[0]!.start, spans[0]!.end).map((i) => ctx.sentences.find((s) => s.index === i)).map((s) => (s ? ctx.source.slice(s.start, s.end) : "")).join(" ");
+      if (input.decision_id === "deadline" && gate.status === "confirmed" && isEventDateOnly(quoteText, sentence)) {
+        gate.verdict = "demoted";
+        gate.status = "unclear";
+        gate.reason = "IMPLIED";
+        gate.message = "Demoted to Unclear (IMPLIED): this is the date of an event, not a stated delivery deadline. Ask the client when the work must be ready.";
+      }
       if (gate.verdict === "demoted") ctx.stats.pointsDemoted++;
 
       const sameSpan = [...ctx.points.values()].find((p) => p.decisionId === input.decision_id && p.spans.map(spanKey).join() === spans.map(spanKey).join());
