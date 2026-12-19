@@ -1,6 +1,21 @@
-# Evaluation results (17 Dec 2026)
+# Evaluation results (17 and 19 Dec 2026)
 
 Live agent on the deployed site, Gemini 3.5 Flash-Lite (free tier), 40-request golden set. Raw outputs and reports are in `results/`.
+
+## Final agent: all 40 requests (`agent-merged`)
+
+The 17 valid runs from Run 2 (17 Dec) plus the 23 re-run on 19 Dec (`agent-2026-12-19T13-15-13`), same agent version.
+
+| Metric | Result | Target |
+|---|---|---|
+| Quote fidelity | **100%** (218/218) | 100% (met) |
+| Confirmed items without a verified span | **0** of 145 | 0 (met) |
+| Agent finish rate | **100%** (40/40) | ≥95% (met) |
+| Tool rounds per run, median (max) | 4 (7) | median ≤7, cap 10 (met) |
+| Full run time, median / p90 | 6.2 s / 13.1 s | <45 s (met) |
+| Missing-decision recall | 98.0% (Roshan), 96.4% (Khusbu) | ≥85% (met) |
+| Vague-term recall | 61.5% (Roshan), 58.4% (Khusbu) | ≥90% (**missed**) |
+| Over-flagging | 14.1% (Roshan), 11.5% (Khusbu) | ≤10% (**missed**) |
 
 ## Run 1: all 40 requests (`agent-2026-12-17T00-54-37`)
 
@@ -27,7 +42,7 @@ Live agent on the deployed site, Gemini 3.5 Flash-Lite (free tier), 40-request g
 
 ## Retry of the 23 (`agent-2026-12-17T04-37-41`)
 
-This run hit **Google's free-tier daily quota** (`429 RESOURCE_EXHAUSTED`) after about 100 evaluation runs in one day. Affected runs fell back to Safe Mode as designed. Quote fidelity stayed at 100% and no unverified Confirmed items appeared, but these runs don't measure the agent. They're kept as evidence of graceful degradation. The 23 will be re-run after the quota resets.
+This run hit **Google's free-tier daily quota** (`429 RESOURCE_EXHAUSTED`) after about 100 evaluation runs in one day. Affected runs fell back to Safe Mode as designed. Quote fidelity stayed at 100% and no unverified Confirmed items appeared, but these runs don't measure the agent. They're kept as evidence of graceful degradation. The 23 were re-run on 19 Dec (below).
 
 ## Labelled metrics (Run 1, all 40 requests)
 

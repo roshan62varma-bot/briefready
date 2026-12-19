@@ -13,7 +13,7 @@ Updated 17 Dec 2026 (Round 3).
 
 ## Known limitations
 
-- **Vague terms are under-detected.** Against the team's labels, the agent finds about half of the vague phrases (51–52%, target 90%) and over-flags 12.5–15.9% (target 10%). Missing-decision recall is 96.7–98.5%. See `eval/RESULTS.md`.
+- **Vague terms are under-detected.** Against the team's labels, the agent finds about 60% of the vague phrases (58.4–61.5%, target 90%) and over-flags 11.5–14.1% (target 10%). Missing-decision recall is 96.4–98.0%. See `eval/RESULTS.md`.
 - **Free-tier limits.** Google's free tier caps requests per minute and per day. Under heavy load, runs can hit a limit and fall back to Safe Mode (verified partial results are kept, and the banner says so).
 - **Free-tier data use.** Google may use free-tier inputs to improve its products (see the [privacy note](PRIVACY_SECURITY_ACCESSIBILITY.md)).
 - **Masking gaps.** Names and street addresses are not detected.

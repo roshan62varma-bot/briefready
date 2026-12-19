@@ -1,0 +1,44 @@
+M03 finished=true rounds=4 7.3s points=19 questions=14
+M04 finished=true rounds=4 7.0s points=21 questions=17
+M05 finished=true rounds=4 5.8s points=20 questions=14
+M06 finished=true rounds=4 4.9s points=19 questions=15
+M07 finished=true rounds=4 6.2s points=19 questions=17
+M08 finished=true rounds=6 6.9s points=21 questions=13
+B01 finished=true rounds=4 5.0s points=17 questions=13
+B02 finished=true rounds=6 6.1s points=20 questions=17
+B03 finished=true rounds=4 4.9s points=18 questions=16
+B04 finished=true rounds=4 4.6s points=17 questions=14
+B05 finished=true rounds=5 7.8s points=17 questions=14
+B06 finished=true rounds=4 7.3s points=17 questions=15
+B07 finished=true rounds=4 4.6s points=17 questions=13
+B08 finished=true rounds=5 5.3s points=18 questions=16
+C01 finished=true rounds=4 5.6s points=18 questions=11
+C02 finished=true rounds=4 4.6s points=17 questions=14
+C03 finished=true rounds=4 4.4s points=17 questions=16
+C04 finished=true rounds=5 9.9s points=17 questions=12
+C05 finished=true rounds=5 7.8s points=17 questions=11
+C06 finished=true rounds=6 16.6s points=17 questions=15
+C07 finished=true rounds=5 5.7s points=17 questions=12
+C08 finished=true rounds=4 4.4s points=17 questions=14
+O01 finished=true rounds=4 4.6s points=13 questions=12
+# Evaluation report (agent)
+
+Requests: 23 · errors: 0
+
+## Without labels
+
+| Metric | Result | Target |
+|---|---|---|
+| Quote fidelity (quotes that are exact spans) | 100.0% (123/123) | 100% |
+| Confirmed items without a verified span | 0 of 82 | 0 |
+| Agent finish rate | 100.0% | ≥95% |
+| Tool rounds per run (median / max) | 4 / 6 | median ≤7, cap 10 |
+| Full run time (median / p90) | 5.7 s / 7.8 s | <45 s |
+
+## With labels
+
+| Labeller | Labelled | Vague-term recall (≥90%) | Missing-decision recall (≥85%) | Over-flagging (≤10%) |
+|---|---|---|---|---|
+| khusbu | 23 | 56.9% | 96.9% | 12.2% |
+| roshan | 23 | 62.5% | 97.3% | 15.9% |
+Saved eval\results\agent-2026-12-19T13-15-13.json
